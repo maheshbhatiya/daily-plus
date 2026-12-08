@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Daliy Register — Multi-User Login, Cloud Sync & Day-by-Day Report</title>
+  <meta name="theme-color" content="#0f4c81" />
+  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,{"name": "Daliy Register \u2014 Labour & Site Register", "short_name": "Daliy Register", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "%230f4c81", "theme_color": "%230f4c81", "icons": [{"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACJklEQVR42u3TMREAIAwEwfQUGIspjOCSGnQkbHEGfn5j5rrSr4URBIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIDUGsDZQ4UCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwKkAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAEAAACAAABAAAAgAAAQCAAABAAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQCAAABAAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAEAAACAAABAAAAgAAAQCAAABAAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAAAAAAAAAAAAAAAAAAAAASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAAgAIwgACQAJAAkACQAJAAkACQAJAAkACQCpRQ/uNcjEbKseQAAAAABJRU5ErkJggg==", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}, {"src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAKAklEQVR42u3WMQ0AIBAEwW8Jbl4M8nBJDSY+gYQpxsAVl42WYwMAfwkjAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAIAEMAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAIACMAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAoMyaHeAKHywAEACAAEAAIAAAAYAAQAAAAgABgAAABAACAAEACAAEAAIAEAAIAAQAIAAQAAgAQAAgABAAgABAAAgAAAGAABAAAAIAASAAAAQAAkAAAAgAAYAAABAAAgABACAABAACAEAACAAEAIAAEAAIAEAAIAAQAIAAQAAgAAABgABAAAACAAGAAAAEAAIAAQAIAAQAAgAQAAgABAAgABAACABAACAABACAAEAACAAAAYAAEAAAAgABIAAABIAAMIIAABAAAgABACAABAACAEAACAAEAIAAEAAIAEAAIAAQAIAAQAAgAAABgABAAAACAAGAAAAEAAIAAQAIAAQAAgAQAAgABAAgABAACABAACAABACAAEAACAAAAYAAEAAAAgABIAAABAACQAAACAABgAAAEAACAAEAIAAEAAIAQAAIAAQAIAAQAAgAQAAgABAAgABAACAAAAGAAEAAAAIAAYAAAAQAAgABAAgABAACABAACAAEACAAEAACAEAAIAAEAIAAQAAIAAABgAAQAAACAAEgAAAEgABAAAAIAAGAAAAQAAIAAQAgAAQAAgAQAAgABAAgABAACABAACAAEACAAEAAIAAAAYAAQAAAAgABgAAABAACAAEACAAEAAIAEAAIAJwQIAAQAAIAQAAgAAQAgABAAAgAAAGAABAAAAJAACAAAASAAEAAAAgAAYAAABAAAgABAOCDBQACABAACAAEACAAEAAIAEAAIAAQAIAAQAAgAAABgABAAAACAAGAAAAEAAIAAQAIAAQAAgAQAAgAAQAgABAAAgBAACAABACAAEAACAAAASAAEAAAAkAAIAAABIAAQAAACAABgAAAEAACAAEACAAEAAIAEAAIAAQAIAAQAAgAQAAgABAAgABAACAAAAGAAEAAAAIAAYAAAAQAAgABAAgABIAAABAACAABACAAEAACAEAAIAAEAIAAEABGEAAAAkAAIAAABIAAQAAACAABgAAAEAACAAEACAAEAAIAEAAIAAQAIAAQAAgAQAAgABAAgABAACAAAAGAAEAAAAIAAYAAAAQAAgABAAgABIAAABAACAABACAAEAACAEAAIAAEAIAAQAAIAAABIAAQAAACQAAgAAAEgABAAAAIAAGAAAAEAAIAAQAIAAQAAgAQAAgABAAgABAACABAACAAEACAAEAAIAAAAYAAQAAAAgABgAAABAACQAAACAAEgAAAEAAIAAEAIAAQAAIAQAAgAAQAgAAQAAgAAAEgABAAAAJAACAAAASAAEAAAAIAAYAAAAQAAgABAAgABAACABAACAAEACAAEAAIAEAAIAAQAIAAQAAgAAABgABAAAACAAGAEwIEAAJAAAAIAASAAAAQAAgAAQAgABAAAgBAAAgABACAABAACAAAASAAEAAAAkAAIAAAfLAAQAAAAgABgAAABAACAAEACAAEAAIAEAAIAAQAIAAQAAgAQAAgABAAgABAACAAAAGAAEAAAAIAASAAAAQAAkAAAAgABIAAABAACAABACAABAACAEAACAAEAIAAEAAIAAABIAAQAAACQAAgAAABgABAAAACAAGAAAAEAAIAAQAIAAQAAgAQAAgABAAgABAACABAACAAEACAAEAAIAAAAYAAEAAAAgABIAAABAACQAAACAAEgAAAEAACwAgCAEAACAAEAIAAEAAIAAABIAAQAAACQAAgAAABgABAAAACAAGAAAAEAAIAAQAIAAQAAgAQAAgABAAgABAACABAACAAEACAAEAAIAAAAYAAEAAAAgABIAAABAACQAAACAAEgAAAEAAIAAEAIAAEAAIAQAAIAAQAgAAQAAgAAAEgABAAgABAACAAAAGAAEAAAAIAAYAAAAQAAgABAAgABAACABAACAAEACAAEAAIAEAAIAAQAIAAQAAIAAABgAAQAAACAAEgAAAEAAJAAAAIAASAAAAQAAIAAQAgAAQAAgBAAAgABACAABAACABAACAAEACAAEAAIAAAAYAAQAAAAgABgAAABAACAAEACAAEAAIAEAAIAAQAIAAQAAgAQAAgAHBCgABAAAgAAAGAABAAAAIAASAAAAQAAkAAAAgAAYAAABAAAgABACAABAACAEAACAAEAIAPFgAIAEAAIAAQAIAAQAAgAAABgABAAAACAAGAAAAEAAIAAQAIAAQAAgAQAAgABAAgABAACABAACAABACAAEAACAAAAYAAEAAAAgABIAAABIAAQAAACAABgAAAEAACAAEAIAAEAAIAQAAIAAQAIAAQAAgAQAAgABAAgABAACAAAAGAAEAAAAIAAYAAAAQAAgABAAgABAACABAACAAEACAAEAACAEAAIAAEAIAAQAAIAAABgAAAAAFgBAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAAAgAAEAAAAACAAAQAACAAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAACAAAQAAAAAIAABAAAIAAAAAEAAAgAAAAAQAAAsAIACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAAABAAAIAABAAAAAAgAAEAAAgAAAAAQAACAAAEAAAAACAAAQAACAAAAABAAAIAAAAAEAADzkAAen5a0PwIPyAAAAAElFTkSuQmCC", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}" />
+  <link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACJklEQVR42u3TMREAIAwEwfQUGIspjOCSGnQkbHEGfn5j5rrSr4URBIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIDUGsDZQ4UCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwKkAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAEAAACAAABAAAAgAAAQCAAABAAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQCAAABAAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAACAAABAAAAgAAAQAAAIAAAEAgAAAQAAAIAAAEAAACAAABAAAAgAAAQCAAABAAAAgAAAQAAAIAAAEAAACAAABAIAAAEAAAAAAAAAAAAAAAAAAAAAASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAEgASABIAAgAIwgACQAJAAkACQAJAAkACQAJAAkACQCpRQ/uNcjEbKseQAAAAABJRU5ErkJggg==" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Daliy Register" />
+
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Noto Sans Gujarati, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 88px; }
+
+    #loginScreen {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    #loginScreen.hidden { display: none; }
+    .login-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+    .login-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .login-logo .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent); color: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent); color: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 17px;
+    }
+    .brand h1 { font-size: 17px; line-height: 1.2; }
+    .brand p { font-size: 11px; opacity: 0.9; }
+    .sync-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      margin-top: 3px;
+    }
+    .company-select {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .company-select option { color: #0f172a; background: #fff; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .stat-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 20px; font-weight: 800; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .controls {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .controls input, .controls select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+
+    .worker-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .worker-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .worker-name { font-weight: 700; font-size: 15px; }
+    .worker-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-bew { background: #e0f2fe; color: #0369a1; }
+    .badge-dvm { background: #fef3c7; color: #b45309; }
+
+    .daily-assign-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .daily-assign-row label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .daily-assign-row select {
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .att-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      align-items: center;
+    }
+    .att-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .att-btn.active-P { background: var(--green); color: #fff; border-color: var(--green); }
+    .att-btn.active-H { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .att-btn.active-A { background: var(--red); color: #fff; border-color: var(--red); }
+    .ot-pill {
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .upad-pill {
+      margin-left: auto;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; font-weight: 700; color: var(--muted); font-size: 12px; }
+    tr:hover td { background: #f8fafc; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 150;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    }
+    .nav-item {
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-item span { display: block; font-size: 17px; margin-bottom: 2px; pointer-events: none; }
+    .nav-item.active { color: var(--primary); background: #eff6ff; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .site-card-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .site-card-item:hover { border-color: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .modal h3 { font-size: 17px; margin-bottom: 12px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    @media print {
+      header, nav.bottom-nav, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .view { display: none !important; }
+      #view-register { display: block !important; }
+    }
+  
+    body.dark-theme {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --blue-bg: #1e3a8a;
+    }
+    body.dark-theme th { background: #0f172a; color: #94a3b8; }
+    body.dark-theme tr:hover td { background: #1e293b; }
+    body.dark-theme nav.bottom-nav { background: #0f172a; border-top-color: #1e293b; }
+    body.dark-theme .nav-item.active { background: #1e293b; color: #38bdf8; }
+    body.dark-theme .modal { background: #111827; color: #f1f5f9; border: 1px solid #1e293b; }
+    body.dark-theme .form-group input,
+    body.dark-theme .form-group select,
+    body.dark-theme .form-group textarea,
+    body.dark-theme .controls input,
+    body.dark-theme .controls select {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+    body.dark-theme .daily-assign-row { background: #0f172a; border-color: #1e293b; }
+    body.dark-theme .att-btn { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    body.dark-theme .btn-outline { background: #1e293b; color: #f1f5f9; border-color: #334155; }
+    body.dark-theme .login-card { background: #111827; color: #f1f5f9; }
+
+  
+    body.dark-theme div[style*="background:#f8fafc"],
+    body.dark-theme div[style*="background: #f8fafc"] {
+      background: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-theme div[style*="background:#fff"],
+    body.dark-theme div[style*="background: #fff"] {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-theme span[style*="background:#f1f5f9"],
+    body.dark-theme span[style*="background: #f1f5f9"] {
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-theme td[style*="background:#fff"],
+    body.dark-theme td[style*="background: #fff"],
+    body.dark-theme th[style*="background:#f8fafc"],
+    body.dark-theme th[style*="background: #f8fafc"] {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-theme .site-card-item strong,
+    body.dark-theme .worker-card strong,
+    body.dark-theme .site-card-item div,
+    body.dark-theme .worker-card div {
+      color: inherit;
+    }
+
+  </style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon" style="background:transparent;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36"><rect x="2" y="2" width="60" height="60" rx="14" fill="#f59e0b"/><rect x="10" y="10" width="44" height="44" rx="10" fill="#0f4c81"/><path d="M22 20h10c6.6 0 11 4.4 11 12s-4.4 12-11 12H22V20zm6.5 5.5v13H32c3.2 0 5-2 5-6.5s-1.8-6.5-5-6.5h-3.5z" fill="#ffffff"/><circle cx="45" cy="19" r="5" fill="#f59e0b"/></svg></div>
+      <div>
+        <h2 style="font-size:20px;">Daliy Register Login</h2>
+        <p style="font-size:12px; color:#64748b;">Bhatiya Electric Works & DVM Winsun Solution</p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>યુઝર પસંદ કરો (Select User) *</label>
+      <select id="loginUserSelect" onchange="onLoginUserChange()">
+        <option value="usr_admin">Maheshbhai (Admin) (Admin)</option>
+        <option value="usr_dharmesh">Dharmeshbhai (Partner) (Admin)</option>
+        <option value="usr_hitesh">Hiteshbhai (Partner) (Admin)</option>
+        <option value="usr_sup1">Site Supervisor (User)</option>
+</select>
+    </div>
+
+    <div class="form-group">
+      <label>પાસવર્ડ / PIN *</label>
+      <input type="password" id="loginPinInput" maxlength="20" placeholder="••••" autocomplete="current-password" style="text-align:center; font-size:20px; letter-spacing:4px;" onkeydown="if(event.key==='Enter') handleLogin()" />
+    </div>
+
+    <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px; font-size:15px;" onclick="handleLogin()">
+      🔓 લૉગિન કરો (Login)
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon" style="background:transparent;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36"><rect x="2" y="2" width="60" height="60" rx="14" fill="#f59e0b"/><rect x="10" y="10" width="44" height="44" rx="10" fill="#0f4c81"/><path d="M22 20h10c6.6 0 11 4.4 11 12s-4.4 12-11 12H22V20zm6.5 5.5v13H32c3.2 0 5-2 5-6.5s-1.8-6.5-5-6.5h-3.5z" fill="#ffffff"/><circle cx="45" cy="19" r="5" fill="#f59e0b"/></svg></div>
+      <div>
+        <h1>Daliy Register</h1>
+        <p id="roleBadge">Admin • હાજરી, સાઈટ & ઉપાડ</p>
+        <div class="sync-pill" id="syncStatusPill">💾 Local Storage Ready</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button type="button" class="btn btn-green" style="padding:7px 9px; font-size:12px;" onclick="runDailyBackupAndMail(true)" title="Daily Backup & Data Sheet Mail">📧 Mail</button>
+      <button type="button" class="btn btn-amber" id="headerAddWorkerBtn" onclick="openWorkerModal()">+ કારીગર</button>
+      <button type="button" class="btn btn-outline" id="themeToggleBtn" style="padding:7px 9px; font-size:12px;" onclick="toggleDayNightTheme()" title="Day / Night Theme">🌙 Night</button>
+      <button type="button" class="btn btn-outline" style="padding:7px 9px; font-size:12px;" onclick="logoutUser()">🚪 બહાર</button>
+    </div>
+  </div>
+  <select id="companyFilter" class="company-select" onchange="onCompanyChange()">
+    <option value="ALL">🏢 બંને પેઢી (All Companies)</option>
+    <option value="BEW">⚡ Bhatiya Electric Works</option>
+    <option value="DVM">☀️ DVM Winsun Solution Pvt Ltd</option>
+  </select>
+</header>
+
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">આજની હાજરી (Present)</div>
+      <div class="stat-val" style="color:var(--green);" id="statPresent">0 / 0</div>
+      <div class="stat-sub" id="statDateLabel">Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">આજનો પગાર (Today Wage)</div>
+      <div class="stat-val" style="color:var(--primary);" id="statTodayWage">₹0</div>
+      <div class="stat-sub">OT સહિત</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">મહિનાનો કુલ ઉપાડ</div>
+      <div class="stat-val" style="color:var(--red);" id="statMonthUpad">₹0</div>
+      <div class="stat-sub" id="statMonthLabel">Current Month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">ચૂકવવાપાત્ર બાકી (Net)</div>
+      <div class="stat-val" style="color:var(--amber);" id="statNetPayable">₹0</div>
+      <div class="stat-sub">પગાર - ઉપાડ</div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: DAILY ATTENDANCE -->
+  <div id="view-attendance" class="view active">
+    <div class="controls">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input type="date" id="attDate" onchange="renderAll()" />
+        <select id="siteFilter" onchange="renderAttendance()">
+          <option value="ALL">બધી સાઈટ (All Sites)</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-green" onclick="markAllPresent()">✓ બધા હાજર (All P)</button>
+    </div>
+    <div id="attendanceList"></div>
+  </div>
+
+  <!-- VIEW 2: UPAD -->
+  <div id="view-upad" class="view">
+    <div class="controls">
+      <strong>💸 ઉપાડ એન્ટ્રી (Upad / Advance)</strong>
+      <button type="button" class="btn btn-primary" onclick="openUpadModal()">+ નવો ઉપાડ ઉમેરો</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>તારીખ</th>
+            <th>કારીગરનું નામ</th>
+            <th>પેઢી</th>
+            <th>રકમ (₹)</th>
+            <th>નોંધ</th>
+            <th>એન્ટ્રી કરનાર</th>
+            <th>એક્શન</th>
+          </tr>
+        </thead>
+        <tbody id="upadTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIEW 3: REGISTER (MONTH-WISE & DAY-BY-DAY MUSTER ROLL) -->
+  <div id="view-register" class="view">
+    <div class="controls no-print">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <label style="font-size:13px; font-weight:600;">મહિનો:</label>
+        <input type="month" id="regMonth" onchange="renderAll()" />
+        <div style="display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+          <button type="button" id="regModeMonthBtn" class="btn btn-primary" style="border-radius:0;" onclick="setRegisterMode('MONTH')">📊 મહિના મુજબ (Month-wise)</button>
+          <button type="button" id="regModeDayBtn" class="btn btn-outline" style="border-radius:0; border:none;" onclick="setRegisterMode('DAY')">📅 દિવસ મુજબ (Day-by-Day 1–31)</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline" onclick="exportCSV()">📥 Excel (CSV)</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+    </div>
+
+    <!-- Sub-view 1: Month-wise Summary Table -->
+    <div id="regMonthWrap" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>કારીગર</th>
+            <th>પેઢી / સાઈટ</th>
+            <th>પ્રકાર</th>
+            <th>પગાર (₹)</th>
+            <th>હાજર (P)</th>
+            <th>અડધો (H)</th>
+            <th>ગેરહાજર (A)</th>
+            <th>OT કલાક</th>
+            <th>કુલ પગાર</th>
+            <th>કુલ ઉપાડ</th>
+            <th>બાકી પગાર</th>
+            <th class="no-print">ખાતું</th>
+          </tr>
+        </thead>
+        <tbody id="registerTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Sub-view 2: Day-by-Day Muster Roll (1 to 31 Dates + Daily Log) -->
+    <div id="regDayWrap" style="display:none;">
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table>
+          <thead id="registerDayHead"></thead>
+          <tbody id="registerDayBody"></tbody>
+        </table>
+      </div>
+      <h4 style="margin:10px 0 8px; font-size:14px;">📋 તારીખ મુજબ વિગતવાર હાજરી અને કામ લૉગ (Day-by-Day Detailed Log)</h4>
+      <div id="registerDayLogList"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 4: WORKERS MASTER -->
+  <div id="view-workers" class="view">
+    <div class="controls">
+      <strong>👷 કારીગર લિસ્ટ (Workers Master)</strong>
+      <button type="button" class="btn btn-primary" onclick="openWorkerModal()">+ નવો કારીગર</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>નામ</th>
+            <th>પેઢી</th>
+            <th>ડિફૉલ્ટ સાઈટ</th>
+            <th>ડિફૉલ્ટ કામ</th>
+            <th>પ્રકાર</th>
+            <th>પગાર (₹)</th>
+            <th>મોબાઈલ</th>
+            <th>એક્શન</th>
+          </tr>
+        </thead>
+        <tbody id="workersTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIEW 5: SITES & DAY-BY-DAY REPORT -->
+  <div id="view-sites" class="view">
+    <div id="sitesListPane">
+      <div class="controls">
+        <div>
+          <strong style="font-size:15px;">🏗️ સાઈટ લિસ્ટ & કામની સમરી</strong>
+          <div style="font-size:12px; color:var(--muted);">સાઈટ પર ક્લિક કરીને અંદરના કામ, % પ્રગતિ અને Day-by-Day રિપોર્ટ જુઓ</div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openSiteModal()">+ નવી સાઈટ ઉમેરો</button>
+      </div>
+      <div id="sitesListContainer"></div>
+    </div>
+
+    <div id="siteDetailPane" style="display:none;">
+      <div class="controls">
+        <button type="button" class="btn btn-outline" onclick="closeSiteDetail()">← બધી સાઈટ લિસ્ટ</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-green" id="detailAddTaskBtn">+ કામ ઉમેરો</button>
+          <button type="button" class="btn btn-outline" id="detailExportReportBtn">📥 Day Report CSV</button>
+          <button type="button" class="btn btn-outline" id="detailEditSiteBtn">Edit સાઈટ</button>
+        </div>
+      </div>
+      <div id="siteDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 6: SETTINGS -->
+  <div id="view-settings" class="view">
+    <div class="worker-card" id="userMgmtCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>👥 યુઝર અને Admin લૉગિન મેનેજમેન્ટ</h3>
+        <button type="button" class="btn btn-primary" onclick="openUserModal()">+ નવો યુઝર</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>યુઝર નામ</th>
+              <th>રોલ (Role)</th>
+              <th>PIN</th>
+              <th>એક્શન</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="worker-card">
+      <h3 style="margin-bottom:8px;">☁️ ઓનલાઇન લાઇવ ડેટા સ્ટોરેજ (Firebase Cloud Sync)</h3>
+      <div class="form-group">
+        <label>Firebase Database URL</label>
+        <input type="url" id="firebaseUrlInput" placeholder="https://daily-register-4a3af-default-rtdb.asia-southeast1.firebasedatabase.app" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="saveFirebaseConfig()">☁️ Cloud Sync ચાલુ કરો</button>
+        <button type="button" class="btn btn-green" onclick="syncFromCloud(true)">🔄 હમણાં Sync કરો</button>
+        <button type="button" class="btn btn-outline" onclick="clearFirebaseConfig()">બંધ કરો</button>
+      </div>
+    </div>
+
+    <div class="worker-card">
+      <h3 style="margin-bottom:8px;">📧 દૈનિક ઓટો બેકઅપ અને Data Sheet Email (Daily Backup & Mail)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
+        દરરોજ સાંજે અથવા ગમે ત્યારે આજના કામ, હાજરી, ઉપાડ અને રજીસ્ટરની <strong>Print Data Sheet + JSON Backup</strong> તમારા Email પર મોકલો.
+      </p>
+      <div class="form-group">
+        <label>તમારું Email ID (જેના પર દરરોજ રિપોર્ટ & બેકઅપ જોઈએ) *</label>
+        <input type="email" id="backupEmailInput" placeholder="દા.ત. bhatiyaelectric@gmail.com" />
+      </div>
+      <div class="form-group">
+        <label>ઓટો Email સમય (Daily Reminder Time)</label>
+        <input type="time" id="backupTimeInput" value="20:00" />
+      </div>
+      <div class="form-group">
+        <label>Google Apps Script Auto-Mail URL (Optional — બ્રાઉઝર બંધ હોય તો પણ દરરોજ ઓટો PDF/Excel મેઈલ માટે)</label>
+        <input type="url" id="gasMailUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="saveDailyMailConfig()">💾 Email સેટિંગ્સ સેવ કરો</button>
+        <button type="button" class="btn btn-green" onclick="runDailyBackupAndMail(true)">📧 હમણાં Backup & Data Sheet Mail કરો</button>
+        <button type="button" class="btn btn-outline" onclick="openPrintableDataSheet()">🖨️ આજની Data Sheet Print / PDF</button>
+        <button type="button" class="btn btn-outline" onclick="showAppsScriptGuide()">📜 Auto-Mail Script જુઓ</button>
+      </div>
+      <div id="lastMailBackupStatus" style="font-size:11.5px; color:var(--muted); margin-top:8px;"></div>
+    </div>
+
+    <div class="worker-card">
+      <h3 style="margin-bottom:8px;">💾 ડેટા બેકઅપ અને રિસ્ટોર (Backup & Restore)</h3>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-green" onclick="downloadBackup()">⬇️ JSON Backup ડાઉનલોડ</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          ⬆️ Backup Restore કરો
+          <input type="file" accept=".json" style="display:none;" onchange="restoreBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button type="button" class="nav-item active" data-tab="attendance" onclick="switchTab('attendance', this)"><span>📋</span>હાજરી</button>
+  <button type="button" class="nav-item" data-tab="upad" onclick="switchTab('upad', this)"><span>💸</span>ઉપાડ</button>
+  <button type="button" class="nav-item" data-tab="register" onclick="switchTab('register', this)"><span>📊</span>રજીસ્ટર</button>
+  <button type="button" class="nav-item" data-tab="workers" onclick="switchTab('workers', this)"><span>👷</span>કારીગર</button>
+  <button type="button" class="nav-item" data-tab="sites" onclick="switchTab('sites', this)"><span>🏗️</span>સાઈટ</button>
+  <button type="button" class="nav-item" data-tab="settings" onclick="switchTab('settings', this)"><span>⚙️</span>સેટિંગ્સ</button>
+</nav>
+
+<div class="modal-backdrop" id="userModal">
+  <div class="modal">
+    <h3 id="userModalTitle">નવો યુઝર ઉમેરો</h3>
+    <input type="hidden" id="editUserId" />
+    <div class="form-group">
+      <label>યુઝરનું નામ *</label>
+      <input type="text" id="usrName" />
+    </div>
+    <div class="form-group">
+      <label>રોલ (Role) *</label>
+      <select id="usrRole">
+        <option value="ADMIN">Admin (પૂર્ણ અધિકાર)</option>
+        <option value="USER">User / Supervisor (હાજરી, ઉપાડ & સાઈટ)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>લૉગિન PIN (4 થી 6 અંક) *</label>
+      <input type="text" id="usrPin" maxlength="6" />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('userModal')">રદ કરો</button>
+      <button type="button" class="btn btn-primary" onclick="saveUserAccount()">સેવ કરો</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="workerModal">
+  <div class="modal">
+    <h3 id="workerModalTitle">નવો કારીગર ઉમેરો</h3>
+    <input type="hidden" id="editWorkerId" />
+    <div class="form-group">
+      <label>કારીગરનું પૂરું નામ *</label>
+      <input type="text" id="wName" />
+    </div>
+    <div class="form-group">
+      <label>પેઢી પસંદ કરો *</label>
+      <select id="wCompany" onchange="populateWorkerSiteDropdown()">
+        <option value="BEW">Bhatiya Electric Works</option>
+        <option value="DVM">DVM Winsun Solution Pvt Ltd</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>ડિફૉલ્ટ સાઈટ (Default Site)</label>
+      <select id="wSiteSelect" onchange="onWorkerSiteSelectChange()"></select>
+      <input type="text" id="wSiteCustom" placeholder="નવી સાઈટનું નામ લખો" style="margin-top:6px; display:none;" />
+    </div>
+    <div class="form-group">
+      <label>ડિફૉલ્ટ કામ (Default Work / Role)</label>
+      <select id="wWorkSelect" onchange="onWorkerWorkSelectChange()"></select>
+      <input type="text" id="wWorkCustom" placeholder="અન્ય કામનું નામ લખો" style="margin-top:6px; display:none;" />
+    </div>
+    <div class="form-group">
+      <label>પગારનો પ્રકાર (Pay Type) *</label>
+      <select id="wPayType" onchange="onPayTypeChange()">
+        <option value="DAILY">દૈનિક પગાર (Daily Wage)</option>
+        <option value="MONTHLY">મહિના ફિક્સ (Monthly Fixed)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label id="wWageLabel">રોજનો પગાર (Daily Wage ₹) *</label>
+      <input type="number" id="wWage" />
+    </div>
+    <div class="form-group">
+      <label>WhatsApp મોબાઈલ નંબર</label>
+      <input type="tel" id="wPhone" />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('workerModal')">રદ કરો</button>
+      <button type="button" class="btn btn-primary" onclick="saveWorker()">સેવ કરો</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="upadModal">
+  <div class="modal">
+    <h3>💸 ઉપાડ એન્ટ્રી ઉમેરો</h3>
+    <div class="form-group">
+      <label>કારીગર પસંદ કરો *</label>
+      <select id="uWorkerId"></select>
+    </div>
+    <div class="form-group">
+      <label>તારીખ *</label>
+      <input type="date" id="uDate" />
+    </div>
+    <div class="form-group">
+      <label>રકમ (₹) *</label>
+      <input type="number" id="uAmount" />
+    </div>
+    <div class="form-group">
+      <label>વિગત / નોંધ</label>
+      <input type="text" id="uNote" />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('upadModal')">રદ કરો</button>
+      <button type="button" class="btn btn-primary" onclick="saveUpad()">ઉપાડ સેવ કરો</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="siteModal">
+  <div class="modal">
+    <h3 id="siteModalTitle">નવી સાઈટ ઉમેરો</h3>
+    <input type="hidden" id="editSiteId" />
+    <div class="form-group">
+      <label>સાઈટનું નામ (Site Name) *</label>
+      <input type="text" id="sName" />
+    </div>
+    <div class="form-group">
+      <label>પેઢી પસંદ કરો *</label>
+      <select id="sCompany">
+        <option value="BEW">Bhatiya Electric Works</option>
+        <option value="DVM">DVM Winsun Solution Pvt Ltd</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>નોંધ / લોકેશન</label>
+      <input type="text" id="sNote" />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('siteModal')">રદ કરો</button>
+      <button type="button" class="btn btn-primary" onclick="saveSite()">સેવ કરો</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="taskModal">
+  <div class="modal">
+    <h3 id="taskModalTitle">કામ ઉમેરો</h3>
+    <input type="hidden" id="taskSiteId" />
+    <input type="hidden" id="editTaskId" />
+    <div class="form-group">
+      <label>કામનો પ્રકાર (Work Type) *</label>
+      <select id="tWorkSelect" onchange="onTaskWorkChange()">
+        <option value="DC Cable Laying">DC Cable Laying</option>
+        <option value="HT Cable Laying">HT Cable Laying</option>
+        <option value="Earthing">Earthing</option>
+        <option value="MMS Structure Fitting">MMS Structure Fitting</option>
+        <option value="Panel Fitting">Panel Fitting</option>
+        <option value="ICR Control Work">ICR Control Work</option>
+        <option value="IDT Installation / Cabling">IDT Installation / Cabling</option>
+        <option value="Motor Rewinding & Pump Work">Motor Rewinding & Pump Work</option>
+        <option value="CUSTOM">અન્ય કામ (Custom Work લખો)</option>
+      </select>
+      <input type="text" id="tWorkCustom" placeholder="અન્ય કામનું નામ લખો" style="margin-top:8px; display:none;" />
+    </div>
+    <div class="form-group">
+      <label>કેટલું કામ પૂરું થયું? (% Complete: 0 થી 100)</label>
+      <input type="number" id="tProgress" min="0" max="100" />
+    </div>
+    <div class="form-group">
+      <label>વધારાના / મેન્યુઅલ કારીગર (Optional)</label>
+      <input type="number" id="tExtraLabour" min="0" />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('taskModal')">રદ કરો</button>
+      <button type="button" class="btn btn-primary" onclick="saveTask()">કામ સેવ કરો</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="gasGuideModal">
+  <div class="modal" style="max-width:520px;">
+    <h3>📜 દરરોજ ઓટો Email + PDF/Excel Data Sheet માટે Google Apps Script</h3>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.5;">
+      જો તમારે દરરોજ રાત્રે 8 વાગ્યે આપોઆપ Firebase માંથી ડેટા લઈને <strong>Data Sheet (HTML/PDF) + JSON Backup</strong> તમારા Email પર આવી જાય તેવું કરવું હોય, તો <strong>script.google.com</strong> પર નવો પ્રોજેક્ટ બનાવી નીચેનો કોડ પેસ્ટ કરો:
+    </p>
+    <textarea id="gasScriptCodeBox" readonly style="height:210px; font-family:monospace; font-size:11px; line-height:1.4;"></textarea>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('gasGuideModal')">બંધ કરો</button>
+      <button type="button" class="btn btn-primary" onclick="copyGasScript()">📋 કોડ Copy કરો</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="khataModal">
+  <div class="modal">
+    <h3 id="khataTitle">કારીગર ખાતું (Passbook)</h3>
+    <div id="khataBody" style="font-size:13px; line-height:1.6;"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline" onclick="closeModal('khataModal')">બંધ કરો</button>
+      <button type="button" class="btn btn-green" id="khataWhatsappBtn">📲 WhatsApp સ્લિપ મોકલો</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'daliy_register_data_v25';
+
+  const THEME_KEY = 'daliy_register_theme_v15';
+
+  function applyTheme(mode) {
+    const isNight = mode === 'NIGHT';
+    if (isNight) document.body.classList.add('dark-theme');
+    else document.body.classList.remove('dark-theme');
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.innerText = isNight ? '☀️ Day' : '🌙 Night';
+  }
+
+  function toggleDayNightTheme() {
+    const next = document.body.classList.contains('dark-theme') ? 'DAY' : 'NIGHT';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  }
+
+  const SESSION_KEY = 'daily_plus_active_user_v12';
+  const FB_URL_KEY = 'daily_plus_firebase_url_v12';
+  const DEFAULT_FIREBASE_URL = 'https://daily-register-4a3af-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+  const STANDARD_WORKS = [
+    'DC Cable Laying',
+    'HT Cable Laying',
+    'Earthing',
+    'MMS Structure Fitting',
+    'Panel Fitting',
+    'ICR Control Work',
+    'IDT Installation / Cabling',
+    'Motor Rewinding & Pump Work'
+  ];
+
+  const defaultData = {
+    updatedAt: 1733590000000,
+    companyFilter: 'ALL',
+    users: [
+      { id: 'usr_admin', name: 'Maheshbhai (Admin)', role: 'ADMIN', pin: '1234' },
+      { id: 'usr_dharmesh', name: 'Dharmeshbhai (Partner)', role: 'ADMIN', pin: '2222' },
+      { id: 'usr_hitesh', name: 'Hiteshbhai (Partner)', role: 'ADMIN', pin: '3333' },
+      { id: 'usr_sup1', name: 'Site Supervisor', role: 'USER', pin: '1111' }
+    ],
+    sites: [
+      {
+        id: 's_1796668414498',
+        name: 'Prozel Green Energy/ Shivom Infra Project',
+        company: 'BEW',
+        note: 'Ranjitpur',
+        tasks: [
+          { id: 't_1796668559496_81', work: 'Earthing', progress: 0, extraLabour: 0 }
+        ]
+      },
+      {
+        id: 's_1796668458663',
+        name: 'Prozel Green Energy -Pindara',
+        company: 'BEW',
+        note: 'Pindara',
+        tasks: []
+      },
+      {
+        id: 's_1796668490402',
+        name: 'SV INFRA/ DVM WINSUN SOLUTION',
+        company: 'DVM',
+        note: 'Katch',
+        tasks: []
+      }
+    ],
+    workers: [
+      {
+        id: 'w_1796668559496',
+        name: 'Lala kaka',
+        company: 'BEW',
+        role: 'Earthing',
+        site: 'Prozel Green Energy/ Shivom Infra Project',
+        wage: 600,
+        phone: ''
+      }
+    ],
+    attendance: {
+      '2026-12-07': {
+        'w_1796668559496': {
+          status: 'P',
+          ot: 0,
+          site: 'Prozel Green Energy/ Shivom Infra Project',
+          work: 'Earthing',
+          by: 'Maheshbhai (Admin)'
+        }
+      }
+    },
+    upad: []
+  };
+
+  let appData = loadData();
+  let currentUser = null;
+  let activeSiteDetailId = null;
+  let cloudSyncTimer = null;
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('daily_plus_bhatiya_dvm_v10');
+      if (!raw) return JSON.parse(JSON.stringify(defaultData));
+      const parsed = JSON.parse(raw);
+      const merged = Object.assign(JSON.parse(JSON.stringify(defaultData)), parsed);
+      if (!Array.isArray(merged.users) || merged.users.length === 0) {
+        merged.users = JSON.parse(JSON.stringify(defaultData.users));
+      }
+      if (!Array.isArray(merged.sites)) {
+        merged.sites = JSON.parse(JSON.stringify(defaultData.sites));
+      }
+      return merged;
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+  }
+
+  function setSyncStatus(text) {
+    const pill = document.getElementById('syncStatusPill');
+    if (pill) pill.innerText = text;
+  }
+
+  function getFirebaseUrl() {
+    if (localStorage.getItem('daliy_register_fb_disabled_v15') === '1') return '';
+    const saved = (localStorage.getItem(FB_URL_KEY) || '').trim().replace(/\/+$/, '');
+    return saved || DEFAULT_FIREBASE_URL;
+  }
+
+  function saveData(skipCloud) {
+    appData.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      setSyncStatus(getFirebaseUrl() ? '☁️ Cloud + Local Saved' : '💾 Local Saved (' + new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + ')');
+    } catch (e) {
+      alert('Storage ભરાઈ ગયું છે! JSON Backup ડાઉનલોડ કરો.');
+    }
+    if (!skipCloud && getFirebaseUrl()) {
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(pushToCloud, 600);
+    }
+  }
+
+  async function pushToCloud() {
+    const baseUrl = getFirebaseUrl();
+    if (!baseUrl) return;
+    try {
+      setSyncStatus('☁️ Syncing...');
+      const res = await fetch(baseUrl + '/dailyplus_data.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(appData)
+      });
+      if (res.ok) setSyncStatus('☁️ Cloud Synced');
+      else setSyncStatus('⚠️ Cloud Error (Local Saved)');
+    } catch (e) {
+      setSyncStatus('⚠️ Offline (Local Saved)');
+    }
+  }
+
+  async function syncFromCloud(manual) {
+    const baseUrl = getFirebaseUrl();
+    if (!baseUrl) {
+      if (manual) alert('પહેલા Firebase Database URL નાખો.');
+      return;
+    }
+    try {
+      setSyncStatus('☁️ Loading Cloud...');
+      const res = await fetch(baseUrl + '/dailyplus_data.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const remote = await res.json();
+      if (remote && Array.isArray(remote.workers)) {
+        if (!remote.updatedAt || remote.updatedAt >= (appData.updatedAt || 0) || manual) {
+          appData = Object.assign(JSON.parse(JSON.stringify(defaultData)), remote);
+          if (!Array.isArray(appData.users) || appData.users.length === 0) {
+            appData.users = JSON.parse(JSON.stringify(defaultData.users));
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          populateLoginDropdown();
+          renderAll();
+          setSyncStatus('☁️ Cloud Data Loaded');
+          if (manual) alert('ક્લાઉડમાંથી લેટેસ્ટ ડેટા આવી ગયો છે!');
+        }
+      } else if (manual) {
+        await pushToCloud();
+        alert('તમારો હાલનો ડેટા ક્લાઉડ પર અપલોડ થઈ ગયો છે!');
+      }
+    } catch (e) {
+      setSyncStatus('⚠️ Cloud Offline');
+      if (manual) alert('Cloud સાથે કનેક્ટ થઈ શક્યું નથી. URL અથવા Firebase Rules ચેક કરો.');
+    }
+  }
+
+  function saveFirebaseConfig() {
+    let url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+    const m = url.match(/database\/([^/]+)-default-rtdb/);
+    if (m && url.includes('console.firebase.google.com')) {
+      url = 'https://' + m[1] + '-default-rtdb.firebaseio.com';
+      document.getElementById('firebaseUrlInput').value = url;
+    }
+    if (!url || !url.startsWith('https://')) {
+      alert('યોગ્ય https:// Firebase Database URL નાખો.');
+      return;
+    }
+    localStorage.removeItem('daily_plus_fb_disabled_v12');
+    localStorage.setItem(FB_URL_KEY, url);
+    syncFromCloud(true);
+  }
+
+  function clearFirebaseConfig() {
+    localStorage.removeItem(FB_URL_KEY);
+    localStorage.setItem('daily_plus_fb_disabled_v12', '1');
+    document.getElementById('firebaseUrlInput').value = '';
+    setSyncStatus('💾 Local Storage Mode');
+  }
+
+  function populateLoginDropdown() {
+    const sel = document.getElementById('loginUserSelect');
+    if (!sel) return;
+    const usersList = (Array.isArray(appData.users) && appData.users.length > 0)
+      ? appData.users
+      : defaultData.users;
+    appData.users = usersList;
+    const prev = sel.value;
+    sel.innerHTML = usersList.map(u =>
+      '<option value="' + u.id + '">' + u.name + ' (' + (u.role === 'ADMIN' ? 'Admin' : 'User') + ')</option>'
+    ).join('');
+    if (prev && usersList.some(u => u.id === prev)) sel.value = prev;
+  }
+
+  function onLoginUserChange() {
+    document.getElementById('loginPinInput').value = '';
+    document.getElementById('loginPinInput').focus();
+  }
+
+  function handleLogin() {
+    const userId = document.getElementById('loginUserSelect').value;
+    const pin = document.getElementById('loginPinInput').value.trim();
+    const user = appData.users.find(u => u.id === userId);
+    if (!user || pin !== String(user.pin)) {
+      alert('ખોટો Password / PIN છે! ફરી પ્રયાસ કરો.');
+      return;
+    }
+    currentUser = user;
+    sessionStorage.setItem(SESSION_KEY, user.id);
+    applyUserSessionUI();
+    document.getElementById('loginScreen').classList.add('hidden');
+    renderAll();
+  }
+
+  function logoutUser() {
+    currentUser = null;
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById('loginPinInput').value = '';
+    populateLoginDropdown();
+    document.getElementById('loginScreen').classList.remove('hidden');
+  }
+
+  function applyUserSessionUI() {
+    if (!currentUser) return;
+    const adminFlag = currentUser.role === 'ADMIN';
+    document.getElementById('roleBadge').innerText = currentUser.name + ' (' + (adminFlag ? 'Admin' : 'User') + ')';
+    const userCard = document.getElementById('userMgmtCard');
+    if (userCard) userCard.style.display = adminFlag ? 'block' : 'none';
+  }
+
+  function isAdmin() {
+    return currentUser && currentUser.role === 'ADMIN';
+  }
+
+  function renderUsersTable() {
+    const tbody = document.getElementById('usersTableBody');
+    if (!tbody) return;
+    tbody.innerHTML = appData.users.map(u =>
+      '<tr>' +
+        '<td><strong>' + u.name + '</strong></td>' +
+        '<td><span class="badge ' + (u.role === 'ADMIN' ? 'badge-bew' : 'badge-dvm') + '">' + u.role + '</span></td>' +
+        '<td><code>' + u.pin + '</code></td>' +
+        '<td>' +
+          '<button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openUserModal(\'' + u.id + '\')">Edit</button>' +
+          (u.id !== 'usr_admin' ? ' <button type="button" class="btn btn-red" style="padding:4px 8px; font-size:11px;" onclick="deleteUserAccount(\'' + u.id + '\')">X</button>' : '') +
+        '</td>' +
+      '</tr>'
+    ).join('');
+  }
+
+  function openUserModal(userId) {
+    if (!isAdmin()) { alert('ફક્ત Admin જ યુઝર બદલી શકે છે.'); return; }
+    document.getElementById('editUserId').value = userId || '';
+    if (userId) {
+      const u = appData.users.find(x => x.id === userId);
+      document.getElementById('userModalTitle').innerText = 'યુઝર વિગત સુધારો';
+      document.getElementById('usrName').value = u.name;
+      document.getElementById('usrRole').value = u.role;
+      document.getElementById('usrPin').value = u.pin;
+    } else {
+      document.getElementById('userModalTitle').innerText = 'નવો યુઝર ઉમેરો';
+      document.getElementById('usrName').value = '';
+      document.getElementById('usrRole').value = 'USER';
+      document.getElementById('usrPin').value = '';
+    }
+    document.getElementById('userModal').classList.add('open');
+  }
+
+  function saveUserAccount() {
+    if (!isAdmin()) return;
+    const id = document.getElementById('editUserId').value;
+    const name = document.getElementById('usrName').value.trim();
+    const role = document.getElementById('usrRole').value;
+    const pin = document.getElementById('usrPin').value.trim();
+    if (!name || pin.length < 4) { alert('નામ અને 4+ અંકનો PIN નાખો.'); return; }
+    if (id) {
+      const idx = appData.users.findIndex(u => u.id === id);
+      if (idx > -1) appData.users[idx] = { id, name, role, pin };
+      if (currentUser && currentUser.id === id) { currentUser = appData.users[idx]; applyUserSessionUI(); }
+    } else {
+      appData.users.push({ id: 'usr_' + Date.now(), name, role, pin });
+    }
+    saveData();
+    populateLoginDropdown();
+    closeModal('userModal');
+    renderUsersTable();
+  }
+
+  function deleteUserAccount(id) {
+    if (!isAdmin() || id === 'usr_admin') return;
+    if (!confirm('આ યુઝર ડિલીટ કરવો છે?')) return;
+    appData.users = appData.users.filter(u => u.id !== id);
+    saveData();
+    populateLoginDropdown();
+    renderUsersTable();
+  }
+
+  function todayISO() { return new Date().toISOString().slice(0, 10); }
+  function currentMonthISO() { return todayISO().slice(0, 7); }
+
+  function switchTab(tab, el) {
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) { views[i].classList.remove('active'); views[i].style.display = 'none'; }
+    var target = document.getElementById('view-' + tab);
+    if (target) { target.classList.add('active'); target.style.display = 'block'; }
+    var navs = document.querySelectorAll('.nav-item');
+    for (var j = 0; j < navs.length; j++) { navs[j].classList.remove('active'); }
+    if (el) el.classList.add('active');
+    else {
+      var activeBtn = document.querySelector('.nav-item[data-tab="' + tab + '"]');
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+    if (tab === 'sites') {
+      if (activeSiteDetailId) renderSiteDetail(activeSiteDetailId);
+      else closeSiteDetail();
+    }
+    renderAll();
+  }
+
+  function init() {
+    applyTheme(localStorage.getItem(THEME_KEY) || 'DAY');
+    populateLoginDropdown();
+    document.getElementById('attDate').value = todayISO();
+    document.getElementById('regMonth').value = currentMonthISO();
+    document.getElementById('uDate').value = todayISO();
+    document.getElementById('companyFilter').value = appData.companyFilter || 'ALL';
+    document.getElementById('firebaseUrlInput').value = getFirebaseUrl();
+
+    const savedSessionId = sessionStorage.getItem(SESSION_KEY);
+    if (savedSessionId) {
+      const found = appData.users.find(u => u.id === savedSessionId);
+      if (found) {
+        currentUser = found;
+        applyUserSessionUI();
+        document.getElementById('loginScreen').classList.add('hidden');
+      }
+    }
+    switchTab('attendance');
+    const mCfg = getMailConfig();
+    if (document.getElementById('backupEmailInput')) document.getElementById('backupEmailInput').value = mCfg.email || '';
+    if (document.getElementById('backupTimeInput')) document.getElementById('backupTimeInput').value = mCfg.time || '20:00';
+    if (document.getElementById('gasMailUrlInput')) document.getElementById('gasMailUrlInput').value = mCfg.gasUrl || '';
+    updateMailStatusLabel();
+    setInterval(checkDailyAutoBackupSchedule, 60000);
+
+    if (getFirebaseUrl()) syncFromCloud(false);
+    renderAll();
+  }
+
+  function onCompanyChange() {
+    appData.companyFilter = document.getElementById('companyFilter').value;
+    activeSiteDetailId = null;
+    closeSiteDetail();
+    saveData();
+    renderAll();
+  }
+
+  function getFilteredWorkers() {
+    const comp = appData.companyFilter;
+    return appData.workers.filter(w => comp === 'ALL' || w.company === comp);
+  }
+
+  function getFilteredSites() {
+    const comp = appData.companyFilter;
+    return appData.sites.filter(s => comp === 'ALL' || s.company === comp);
+  }
+
+  function companyLabel(code) {
+    return code === 'BEW' ? 'Bhatiya Electric Works' : 'DVM Winsun Solution Pvt Ltd';
+  }
+
+  function getAllSiteNames() {
+    const set = new Set();
+    appData.sites.forEach(s => { if (s.name) set.add(s.name.trim()); });
+    appData.workers.forEach(w => { if (w.site) set.add(w.site.trim()); });
+    return [...set];
+  }
+
+  function getAllWorkNames(siteName) {
+    const set = new Set(STANDARD_WORKS);
+    appData.sites.forEach(s => {
+      if (!siteName || s.name.trim().toLowerCase() === siteName.trim().toLowerCase()) {
+        (s.tasks || []).forEach(t => { if (t.work) set.add(t.work.trim()); });
+      }
+    });
+    appData.workers.forEach(w => { if (w.role) set.add(w.role.trim()); });
+    return [...set];
+  }
+
+  function ensureSiteAndWorkExist(company, siteName, workName) {
+    if (!siteName) return;
+    let siteObj = appData.sites.find(s => s.name.trim().toLowerCase() === siteName.trim().toLowerCase());
+    if (!siteObj) {
+      siteObj = { id: 's_' + Date.now() + '_' + Math.floor(Math.random() * 100), name: siteName.trim(), company: company || 'DVM', note: '', tasks: [] };
+      appData.sites.push(siteObj);
+    }
+    if (workName) {
+      if (!Array.isArray(siteObj.tasks)) siteObj.tasks = [];
+      const exists = siteObj.tasks.some(t => t.work.trim().toLowerCase() === workName.trim().toLowerCase());
+      if (!exists) {
+        siteObj.tasks.push({ id: 't_' + Date.now() + '_' + Math.floor(Math.random() * 100), work: workName.trim(), progress: 0, extraLabour: 0 });
+      }
+    }
+  }
+
+  function renderAll() {
+    populateSiteFilter();
+    renderSummary();
+    renderAttendance();
+    renderUpadTable();
+    renderRegister();
+    renderWorkersTable();
+    renderSitesTab();
+    renderUsersTable();
+  }
+
+  function populateSiteFilter() {
+    const select = document.getElementById('siteFilter');
+    const prev = select.value;
+    const sites = [...new Set([...getFilteredSites().map(s => s.name), ...getFilteredWorkers().map(w => w.site).filter(Boolean)])];
+    select.innerHTML = '<option value="ALL">બધી સાઈટ (All Sites)</option>' + sites.map(s => '<option value="' + s + '">' + s + '</option>').join('');
+    if (sites.includes(prev)) select.value = prev;
+  }
+
+  function renderSummary() {
+    const date = document.getElementById('attDate').value || todayISO();
+    const month = document.getElementById('regMonth').value || currentMonthISO();
+    const workers = getFilteredWorkers();
+    const dayAtt = appData.attendance[date] || {};
+
+    let presentCount = 0, todayWage = 0;
+    workers.forEach(w => {
+      const rec = dayAtt[w.id];
+      const pt = getWorkerPayType(w);
+      const rate = Number(w.wage) || 0;
+      if (rec) {
+        if (rec.status === 'P') {
+          presentCount += 1;
+          todayWage += (pt === 'MONTHLY') ? (rate / 26) : rate;
+        } else if (rec.status === 'H') {
+          presentCount += 0.5;
+          todayWage += (pt === 'MONTHLY') ? (rate / 26) * 0.5 : (rate * 0.5);
+        }
+        if (rec.ot) {
+          const dayRate = (pt === 'MONTHLY') ? (rate / 26) : rate;
+          todayWage += (dayRate / 8) * Number(rec.ot);
+        }
+      }
+    });
+
+    let monthWage = 0;
+    workers.forEach(w => {
+      const pt = getWorkerPayType(w);
+      const rate = Number(w.wage) || 0;
+      let mOt = 0;
+      Object.keys(appData.attendance).forEach(d => {
+        if (d.startsWith(month)) {
+          const rec = (appData.attendance[d] || {})[w.id];
+          if (rec) {
+            if (pt === 'DAILY') {
+              if (rec.status === 'P') monthWage += rate;
+              else if (rec.status === 'H') monthWage += rate * 0.5;
+            }
+            if (rec.ot) mOt += Number(rec.ot);
+          }
+        }
+      });
+      if (pt === 'MONTHLY') {
+        monthWage += rate + ((rate / 26 / 8) * mOt);
+      } else {
+        monthWage += (rate / 8) * mOt;
+      }
+    });
+
+    const workerIds = new Set(workers.map(w => w.id));
+    const monthUpad = appData.upad.filter(u => u.date.startsWith(month) && workerIds.has(u.workerId)).reduce((sum, u) => sum + Number(u.amount), 0);
+
+    document.getElementById('statPresent').innerText = presentCount + ' / ' + workers.length;
+    document.getElementById('statDateLabel').innerText = date;
+    document.getElementById('statTodayWage').innerText = '₹' + Math.round(todayWage).toLocaleString('en-IN');
+    document.getElementById('statMonthUpad').innerText = '₹' + Math.round(monthUpad).toLocaleString('en-IN');
+    document.getElementById('statMonthLabel').innerText = month;
+    document.getElementById('statNetPayable').innerText = '₹' + Math.round(monthWage - monthUpad).toLocaleString('en-IN');
+  }
+
+  function getWorkerDailyAssignment(worker, date) {
+    const dayAtt = appData.attendance[date] || {};
+    const rec = dayAtt[worker.id] || {};
+    return {
+      status: rec.status || '',
+      ot: rec.ot || 0,
+      site: rec.site !== undefined ? rec.site : (worker.site || ''),
+      work: rec.work !== undefined ? rec.work : (worker.role || ''),
+      by: rec.by || ''
+    };
+  }
+
+  function renderAttendance() {
+    const date = document.getElementById('attDate').value || todayISO();
+    const siteFilterVal = document.getElementById('siteFilter').value;
+    const workers = getFilteredWorkers().filter(w => {
+      if (siteFilterVal === 'ALL') return true;
+      const assign = getWorkerDailyAssignment(w, date);
+      return assign.site === siteFilterVal || w.site === siteFilterVal;
+    });
+
+    const container = document.getElementById('attendanceList');
+    if (!workers.length) {
+      container.innerHTML = '<div class="worker-card" style="text-align:center; color:#64748b;">કોઈ કારીગર મળ્યા નથી.</div>';
+      return;
+    }
+
+    const allSites = getAllSiteNames();
+    container.innerHTML = workers.map(w => {
+      const assign = getWorkerDailyAssignment(w, date);
+      const badgeClass = w.company === 'BEW' ? 'badge-bew' : 'badge-dvm';
+      const siteOptions = [...new Set([assign.site, ...allSites].filter(Boolean))];
+      const workOptions = [...new Set([assign.work, ...getAllWorkNames(assign.site)].filter(Boolean))];
+
+      return '<div class="worker-card">' +
+        '<div class="worker-top">' +
+          '<div>' +
+            '<div class="worker-name">' + w.name + '</div>' +
+            '<div class="worker-meta"><span class="badge ' + badgeClass + '">' + w.company + '</span> ₹' + w.wage + (getWorkerPayType(w) === 'MONTHLY' ? '/મહિનો ' : '/દિવસ ') + (assign.by ? '• ✍️ ' + assign.by : '') + '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:5px;">' +
+            '<button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openWorkerModal(\'' + w.id + '\')">Edit</button>' +
+            '<button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openKhata(\'' + w.id + '\')">ખાતું</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="daily-assign-row">' +
+          '<div><label>📍 આજની સાઈટ (Site)</label><select onchange="updateWorkerDailyAssign(\'' + w.id + '\', \'site\', this.value)">' +
+            siteOptions.map(s => '<option value="' + s + '"' + (s === assign.site ? ' selected' : '') + '>' + s + '</option>').join('') +
+          '</select></div>' +
+          '<div><label>🛠️ આજનું કામ (Work)</label><select onchange="updateWorkerDailyAssign(\'' + w.id + '\', \'work\', this.value)">' +
+            workOptions.map(wk => '<option value="' + wk + '"' + (wk === assign.work ? ' selected' : '') + '>' + wk + '</option>').join('') +
+          '</select></div>' +
+        '</div>' +
+        '<div class="att-actions">' +
+          '<button type="button" class="att-btn ' + (assign.status === 'P' ? 'active-P' : '') + '" onclick="setAtt(\'' + w.id + '\', \'P\')">P (હાજર)</button>' +
+          '<button type="button" class="att-btn ' + (assign.status === 'H' ? 'active-H' : '') + '" onclick="setAtt(\'' + w.id + '\', \'H\')">H (અડધો)</button>' +
+          '<button type="button" class="att-btn ' + (assign.status === 'A' ? 'active-A' : '') + '" onclick="setAtt(\'' + w.id + '\', \'A\')">A (ગેરહાજર)</button>' +
+          '<button type="button" class="ot-pill" onclick="addOT(\'' + w.id + '\')">+OT (' + assign.ot + ' કલાક)</button>' +
+          '<button type="button" class="upad-pill" onclick="openUpadModal(\'' + w.id + '\')">₹ ઉપાડ</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function updateWorkerDailyAssign(workerId, field, value) {
+    const date = document.getElementById('attDate').value || todayISO();
+    const worker = appData.workers.find(w => w.id === workerId);
+    if (!worker) return;
+    if (!appData.attendance[date]) appData.attendance[date] = {};
+    const prev = getWorkerDailyAssignment(worker, date);
+    const updated = { status: prev.status, ot: prev.ot, site: field === 'site' ? value : prev.site, work: field === 'work' ? value : prev.work, by: currentUser ? currentUser.name : '' };
+    appData.attendance[date][workerId] = updated;
+    ensureSiteAndWorkExist(worker.company, updated.site, updated.work);
+    saveData();
+    renderAll();
+  }
+
+  function setAtt(workerId, status) {
+    const date = document.getElementById('attDate').value || todayISO();
+    const worker = appData.workers.find(w => w.id === workerId);
+    if (!appData.attendance[date]) appData.attendance[date] = {};
+    const prev = getWorkerDailyAssignment(worker, date);
+    const nextStatus = prev.status === status ? '' : status;
+    appData.attendance[date][workerId] = { status: nextStatus, ot: prev.ot, site: prev.site, work: prev.work, by: currentUser ? currentUser.name : '' };
+    if (nextStatus === 'P' || nextStatus === 'H') ensureSiteAndWorkExist(worker.company, prev.site, prev.work);
+    saveData();
+    renderAll();
+  }
+
+  function addOT(workerId) {
+    const date = document.getElementById('attDate').value || todayISO();
+    const worker = appData.workers.find(w => w.id === workerId);
+    if (!appData.attendance[date]) appData.attendance[date] = {};
+    const prev = getWorkerDailyAssignment(worker, date);
+    const nextOt = ((Number(prev.ot) || 0) + 1) % 9;
+    appData.attendance[date][workerId] = { status: prev.status || 'P', ot: nextOt, site: prev.site, work: prev.work, by: currentUser ? currentUser.name : '' };
+    saveData();
+    renderAll();
+  }
+
+  function markAllPresent() {
+    const date = document.getElementById('attDate').value || todayISO();
+    const siteFilterVal = document.getElementById('siteFilter').value;
+    if (!appData.attendance[date]) appData.attendance[date] = {};
+    getFilteredWorkers().filter(w => {
+      if (siteFilterVal === 'ALL') return true;
+      const assign = getWorkerDailyAssignment(w, date);
+      return assign.site === siteFilterVal || w.site === siteFilterVal;
+    }).forEach(w => {
+      const prev = getWorkerDailyAssignment(w, date);
+      appData.attendance[date][w.id] = { status: 'P', ot: prev.ot || 0, site: prev.site, work: prev.work, by: currentUser ? currentUser.name : '' };
+      ensureSiteAndWorkExist(w.company, prev.site, prev.work);
+    });
+    saveData();
+    renderAll();
+  }
+
+  /* Day-by-Day Labour & Work Report per Site */
+  function getSiteDayByDayData(siteObj) {
+    const siteNameLower = (siteObj.name || '').trim().toLowerCase();
+    const dates = Object.keys(appData.attendance || {}).sort().reverse();
+    const days = [];
+
+    dates.forEach(function(d) {
+      const dayRecs = appData.attendance[d] || {};
+      const workMap = {};
+      let totalUnits = 0;
+      let headcount = 0;
+
+      appData.workers.forEach(function(w) {
+        const rec = dayRecs[w.id];
+        if (!rec || (rec.status !== 'P' && rec.status !== 'H')) return;
+        const effSite = (rec.site !== undefined ? rec.site : (w.site || '')).trim().toLowerCase();
+        if (effSite !== siteNameLower) return;
+
+        const effWork = (rec.work !== undefined ? rec.work : (w.role || 'General Work')).trim() || 'General Work';
+        const unit = rec.status === 'P' ? 1 : 0.5;
+        totalUnits += unit;
+        headcount += 1;
+
+        if (!workMap[effWork]) {
+          workMap[effWork] = { work: effWork, units: 0, headcount: 0, workers: [] };
+        }
+        workMap[effWork].units += unit;
+        workMap[effWork].headcount += 1;
+        workMap[effWork].workers.push(w.name + ' (' + rec.status + (rec.ot ? ', +' + rec.ot + 'h OT' : '') + ')');
+      });
+
+      if (headcount > 0) {
+        days.push({
+          date: d,
+          totalUnits: totalUnits,
+          headcount: headcount,
+          works: Object.values(workMap)
+        });
+      }
+    });
+
+    return days;
+  }
+
+  function buildSiteDayByDayReportHtml(siteObj) {
+    const days = getSiteDayByDayData(siteObj);
+    if (!days.length) {
+      return '<div class="worker-card" style="text-align:center; color:#64748b;">આ સાઈટ પર હજુ કોઈ દિવસની હાજરી (P/H) નોંધાયેલ નથી. હાજરી ટેબમાં P અથવા H ભરશો એટલે તારીખ મુજબ રિપોર્ટ બનશે.</div>';
+    }
+
+    return days.map(function(day) {
+      const workRows = day.works.map(function(wk) {
+        return '<div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-top:6px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">' +
+            '<strong style="font-size:13px;">🛠️ કામ: ' + wk.work + '</strong>' +
+            '<span style="font-size:12px; font-weight:800; color:var(--primary);">👷 ' + wk.units + ' લેબર (' + wk.headcount + ' કારીગર)</span>' +
+          '</div>' +
+          '<div style="font-size:11.5px; color:var(--muted); margin-top:3px;">કારીગરો: ' + wk.workers.join(', ') + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="worker-card" style="margin-bottom:10px; border-left:3px solid var(--green);">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">' +
+          '<strong style="font-size:14px;">🗓️ તારીખ: ' + day.date + '</strong>' +
+          '<span class="badge badge-bew">કુલ લેબર: ' + day.totalUnits + ' (' + day.headcount + ' હાજર)</span>' +
+        '</div>' +
+        workRows +
+      '</div>';
+    }).join('');
+  }
+
+  function exportSiteDayReportCSV(siteId) {
+    const s = appData.sites.find(x => x.id === siteId);
+    if (!s) return;
+    const days = getSiteDayByDayData(s);
+    const rows = [['Date', 'Site', 'Company', 'Work', 'Labour Units', 'Headcount', 'Workers']];
+    days.forEach(function(d) {
+      d.works.forEach(function(wk) {
+        rows.push([d.date, s.name, s.company, wk.work, wk.units, wk.headcount, wk.workers.join('; ')]);
+      });
+    });
+    const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'DailyPlus_DayReport_' + s.name.replace(/[^a-zA-Z0-9_-]/g, '_') + '.csv';
+    a.click();
+  }
+
+  function computeSiteAndWorkSummary(siteObj) {
+    const selectedDate = (document.getElementById('attDate') && document.getElementById('attDate').value) || todayISO();
+    const siteNameLower = (siteObj.name || '').trim().toLowerCase();
+
+    let todayPresentTotal = 0, totalManDaysSite = 0;
+    const todayByWork = {}, manDaysByWork = {}, workerNamesTodayByWork = {};
+
+    Object.keys(appData.attendance).forEach(d => {
+      const dayRecs = appData.attendance[d] || {};
+      appData.workers.forEach(w => {
+        const rec = dayRecs[w.id];
+        if (!rec || (rec.status !== 'P' && rec.status !== 'H')) return;
+        const effSite = (rec.site !== undefined ? rec.site : (w.site || '')).trim().toLowerCase();
+        const effWork = (rec.work !== undefined ? rec.work : (w.role || '')).trim();
+        if (effSite === siteNameLower) {
+          const val = rec.status === 'P' ? 1 : 0.5;
+          totalManDaysSite += val;
+          const wkKey = effWork.toLowerCase();
+          manDaysByWork[wkKey] = (manDaysByWork[wkKey] || 0) + val;
+          if (d === selectedDate) {
+            todayPresentTotal += val;
+            todayByWork[wkKey] = (todayByWork[wkKey] || 0) + val;
+            if (!workerNamesTodayByWork[wkKey]) workerNamesTodayByWork[wkKey] = [];
+            workerNamesTodayByWork[wkKey].push(w.name + ' (' + rec.status + ')');
+          }
+        }
+      });
+    });
+
+    const tasks = Array.isArray(siteObj.tasks) ? siteObj.tasks : [];
+    const enrichedTasks = tasks.map(t => {
+      const wkKey = (t.work || '').trim().toLowerCase();
+      const attToday = todayByWork[wkKey] || 0;
+      const extra = Number(t.extraLabour) || 0;
+      return Object.assign({}, t, {
+        todayAttLabour: attToday,
+        totalTodayLabour: attToday + extra,
+        totalManDays: manDaysByWork[wkKey] || 0,
+        todayWorkerNames: workerNamesTodayByWork[wkKey] || []
+      });
+    });
+
+    const extraTotal = enrichedTasks.reduce((s, t) => s + (Number(t.extraLabour) || 0), 0);
+    const avgPct = enrichedTasks.length
+      ? Math.round(enrichedTasks.reduce((s, t) => s + (Math.max(0, Math.min(100, Number(t.progress) || 0))), 0) / enrichedTasks.length)
+      : 0;
+
+    return { selectedDate, todayPresentTotal: todayPresentTotal + extraTotal, totalManDaysSite, avgPct, tasks: enrichedTasks };
+  }
+
+  function renderSitesTab() {
+    if (activeSiteDetailId) renderSiteDetail(activeSiteDetailId);
+    else renderSitesList();
+  }
+
+  function renderSitesList() {
+    const container = document.getElementById('sitesListContainer');
+    if (!container) return;
+    const sites = getFilteredSites();
+    if (!sites.length) {
+      container.innerHTML = '<div class="worker-card" style="text-align:center; color:#64748b;">કોઈ સાઈટ નથી.</div>';
+      return;
+    }
+
+    container.innerHTML = sites.map(s => {
+      const sum = computeSiteAndWorkSummary(s);
+      const barColor = sum.avgPct >= 80 ? 'var(--green)' : (sum.avgPct >= 40 ? 'var(--primary)' : 'var(--amber)');
+      const workTags = sum.tasks.slice(0, 4).map(t => '<span style="background:#f1f5f9; border:1px solid var(--border); padding:2px 7px; border-radius:6px; font-size:11px;">' + t.work + ' (' + t.progress + '%)</span>').join(' ');
+
+      return '<div class="site-card-item" onclick="openSiteDetail(\'' + s.id + '\')">' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+          '<div><strong style="font-size:16px;">📍 ' + s.name + '</strong> <span class="badge ' + (s.company === 'BEW' ? 'badge-bew' : 'badge-dvm') + '" style="margin-left:6px;">' + companyLabel(s.company) + '</span>' +
+          (s.note ? '<div style="font-size:12px; color:var(--muted); margin-top:2px;">' + s.note + '</div>' : '') + '</div>' +
+          '<span style="font-size:12px; font-weight:700; color:var(--primary);">રિપોર્ટ ખોલો →</span>' +
+        '</div>' +
+        '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:10px; background:#f8fafc; padding:8px; border-radius:8px;">' +
+          '<div><div style="font-size:11px; color:var(--muted);">આજના હાજર લેબર</div><div style="font-size:15px; font-weight:800; color:var(--green);">' + sum.todayPresentTotal + '</div></div>' +
+          '<div><div style="font-size:11px; color:var(--muted);">કુલ Man-Days</div><div style="font-size:15px; font-weight:800; color:var(--primary);">' + sum.totalManDaysSite + '</div></div>' +
+          '<div><div style="font-size:11px; color:var(--muted);">કુલ કામ પૂર્ણ</div><div style="font-size:15px; font-weight:800; color:var(--amber);">' + sum.avgPct + '%</div></div>' +
+        '</div>' +
+        '<div style="margin-top:8px;"><div style="width:100%; height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden;"><div style="width:' + sum.avgPct + '%; height:100%; background:' + barColor + ';"></div></div></div>' +
+        (workTags ? '<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:5px;">' + workTags + '</div>' : '') +
+      '</div>';
+    }).join('');
+  }
+
+  function openSiteDetail(siteId) {
+    activeSiteDetailId = siteId;
+    document.getElementById('sitesListPane').style.display = 'none';
+    document.getElementById('siteDetailPane').style.display = 'block';
+    renderSiteDetail(siteId);
+  }
+
+  function closeSiteDetail() {
+    activeSiteDetailId = null;
+    document.getElementById('siteDetailPane').style.display = 'none';
+    document.getElementById('sitesListPane').style.display = 'block';
+    renderSitesList();
+  }
+
+  function renderSiteDetail(siteId) {
+    const s = appData.sites.find(x => x.id === siteId);
+    if (!s) { closeSiteDetail(); return; }
+
+    document.getElementById('detailAddTaskBtn').onclick = () => openTaskModal(s.id, '');
+    document.getElementById('detailExportReportBtn').onclick = () => exportSiteDayReportCSV(s.id);
+    document.getElementById('detailEditSiteBtn').onclick = () => openSiteModal(s.id);
+
+    const sum = computeSiteAndWorkSummary(s);
+    const barColor = sum.avgPct >= 80 ? 'var(--green)' : (sum.avgPct >= 40 ? 'var(--primary)' : 'var(--amber)');
+
+    const taskCards = sum.tasks.map(t => {
+      const pct = Math.max(0, Math.min(100, Number(t.progress) || 0));
+      const tColor = pct >= 80 ? 'var(--green)' : (pct >= 40 ? 'var(--blue)' : 'var(--amber)');
+      const namesList = t.todayWorkerNames.length
+        ? '<div style="font-size:11.5px; color:var(--text); margin-top:4px;">👥 આજે હાજર: <strong>' + t.todayWorkerNames.join(', ') + '</strong></div>'
+        : '<div style="font-size:11.5px; color:var(--muted); margin-top:4px;">આજે (' + sum.selectedDate + ') હાજરી રજીસ્ટરમાંથી 0 કારીગર</div>';
+
+      return '<div class="worker-card" style="margin-bottom:8px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+          '<div><strong style="font-size:14px;">🛠️ ' + t.work + '</strong>' +
+          '<div style="font-size:12px; color:var(--muted); margin-top:2px;">આજના લેબર: <strong style="color:var(--green);">' + t.totalTodayLabour + '</strong> • કુલ હાજરી દિવસ: <strong style="color:var(--primary);">' + t.totalManDays + '</strong></div>' +
+          namesList + '</div>' +
+          '<div style="display:flex; gap:5px; align-items:center;"><span style="font-size:13px; font-weight:800; color:' + tColor + ';">' + pct + '%</span>' +
+          '<button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openTaskModal(\'' + s.id + '\', \'' + t.id + '\')">Edit</button>' +
+          '<button type="button" class="btn btn-red" style="padding:4px 8px; font-size:11px;" onclick="deleteTask(\'' + s.id + '\', \'' + t.id + '\')">X</button></div>' +
+        '</div>' +
+        '<div style="width:100%; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-top:8px;"><div style="width:' + pct + '%; height:100%; background:' + tColor + ';"></div></div>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('siteDetailContent').innerHTML =
+      '<div class="worker-card" style="border-left:4px solid var(--primary);">' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+          '<div><h3 style="font-size:17px;">📍 ' + s.name + '</h3><span class="badge ' + (s.company === 'BEW' ? 'badge-bew' : 'badge-dvm') + '">' + companyLabel(s.company) + '</span>' +
+          (s.note ? '<p style="font-size:12px; color:var(--muted); margin-top:4px;">' + s.note + '</p>' : '') + '</div>' +
+          (isAdmin() ? '<button type="button" class="btn btn-red" style="padding:5px 9px; font-size:11px;" onclick="deleteSite(\'' + s.id + '\')">સાઈટ ડિલીટ</button>' : '') +
+        '</div>' +
+        '<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px; background:#f8fafc; padding:10px; border-radius:10px;">' +
+          '<div><div style="font-size:11px; color:var(--muted);">આજે હાજર (' + sum.selectedDate + ')</div><div style="font-size:18px; font-weight:800; color:var(--green);">' + sum.todayPresentTotal + '</div></div>' +
+          '<div><div style="font-size:11px; color:var(--muted);">કુલ Man-Days</div><div style="font-size:18px; font-weight:800; color:var(--primary);">' + sum.totalManDaysSite + '</div></div>' +
+          '<div><div style="font-size:11px; color:var(--muted);">સરેરાશ કામ પૂર્ણ</div><div style="font-size:18px; font-weight:800; color:var(--amber);">' + sum.avgPct + '%</div></div>' +
+        '</div>' +
+        '<div style="margin-top:10px;"><div style="width:100%; height:9px; background:#e2e8f0; border-radius:999px; overflow:hidden;"><div style="width:' + sum.avgPct + '%; height:100%; background:' + barColor + ';"></div></div></div>' +
+      '</div>' +
+      '<h4 style="margin:12px 0 8px; font-size:14px;">📊 કામ મુજબ વિગત અને પ્રગતિ (Work-wise Summary)</h4>' +
+      (taskCards || '<div class="worker-card" style="text-align:center; color:#64748b;">આ સાઈટ પર હજુ કોઈ કામ ઉમેરેલ નથી.</div>') +
+      '<h4 style="margin:14px 0 8px; font-size:14px;">📅 દિવસ મુજબ લેબર અને કામનો રિપોર્ટ (Day-by-Day Labour & Work Report)</h4>' +
+      buildSiteDayByDayReportHtml(s);
+  }
+
+  function openSiteModal(siteId) {
+    document.getElementById('editSiteId').value = siteId || '';
+    if (siteId) {
+      const s = appData.sites.find(x => x.id === siteId);
+      document.getElementById('siteModalTitle').innerText = 'સાઈટ વિગત સુધારો';
+      document.getElementById('sName').value = s.name;
+      document.getElementById('sCompany').value = s.company;
+      document.getElementById('sNote').value = s.note || '';
+    } else {
+      document.getElementById('siteModalTitle').innerText = 'નવી સાઈટ ઉમેરો';
+      document.getElementById('sName').value = '';
+      document.getElementById('sCompany').value = appData.companyFilter === 'DVM' ? 'DVM' : 'BEW';
+      document.getElementById('sNote').value = '';
+    }
+    document.getElementById('siteModal').classList.add('open');
+  }
+
+  function saveSite() {
+    const id = document.getElementById('editSiteId').value;
+    const name = document.getElementById('sName').value.trim();
+    const company = document.getElementById('sCompany').value;
+    const note = document.getElementById('sNote').value.trim();
+    if (!name) { alert('સાઈટનું નામ નાખો.'); return; }
+    if (id) {
+      const idx = appData.sites.findIndex(x => x.id === id);
+      if (idx > -1) { appData.sites[idx].name = name; appData.sites[idx].company = company; appData.sites[idx].note = note; }
+    } else {
+      appData.sites.push({ id: 's_' + Date.now(), name: name, company: company, note: note, tasks: [] });
+    }
+    saveData();
+    closeModal('siteModal');
+    renderAll();
+  }
+
+  function deleteSite(id) {
+    if (!isAdmin() || !confirm('આ સાઈટ ડિલીટ કરવી છે?')) return;
+    appData.sites = appData.sites.filter(x => x.id !== id);
+    if (activeSiteDetailId === id) activeSiteDetailId = null;
+    saveData();
+    closeSiteDetail();
+    renderAll();
+  }
+
+  function openTaskModal(siteId, taskId) {
+    document.getElementById('taskSiteId').value = siteId;
+    document.getElementById('editTaskId').value = taskId || '';
+    const s = appData.sites.find(x => x.id === siteId);
+    if (!s) return;
+    const sel = document.getElementById('tWorkSelect');
+    const customInp = document.getElementById('tWorkCustom');
+    if (taskId) {
+      const t = (s.tasks || []).find(x => x.id === taskId);
+      document.getElementById('taskModalTitle').innerText = s.name + ' — કામ સુધારો';
+      const isStd = Array.from(sel.options).some(o => o.value === t.work);
+      sel.value = isStd ? t.work : 'CUSTOM';
+      customInp.value = isStd ? '' : t.work;
+      customInp.style.display = isStd ? 'none' : 'block';
+      document.getElementById('tProgress').value = t.progress;
+      document.getElementById('tExtraLabour').value = t.extraLabour || 0;
+    } else {
+      document.getElementById('taskModalTitle').innerText = s.name + ' — નવું કામ ઉમેરો';
+      sel.value = 'DC Cable Laying';
+      customInp.value = '';
+      customInp.style.display = 'none';
+      document.getElementById('tProgress').value = '0';
+      document.getElementById('tExtraLabour').value = '0';
+    }
+    document.getElementById('taskModal').classList.add('open');
+  }
+
+  function onTaskWorkChange() {
+    document.getElementById('tWorkCustom').style.display = document.getElementById('tWorkSelect').value === 'CUSTOM' ? 'block' : 'none';
+  }
+
+  function saveTask() {
+    const siteId = document.getElementById('taskSiteId').value;
+    const taskId = document.getElementById('editTaskId').value;
+    const sel = document.getElementById('tWorkSelect').value;
+    const custom = document.getElementById('tWorkCustom').value.trim();
+    const workName = sel === 'CUSTOM' ? custom : sel;
+    const progress = Math.max(0, Math.min(100, Number(document.getElementById('tProgress').value) || 0));
+    const extraLabour = Math.max(0, Number(document.getElementById('tExtraLabour').value) || 0);
+    if (!workName) { alert('કામનું નામ પસંદ કરો અથવા લખો.'); return; }
+    const s = appData.sites.find(x => x.id === siteId);
+    if (!s) return;
+    if (!Array.isArray(s.tasks)) s.tasks = [];
+    if (taskId) {
+      const idx = s.tasks.findIndex(x => x.id === taskId);
+      if (idx > -1) s.tasks[idx] = { id: taskId, work: workName, progress: progress, extraLabour: extraLabour };
+    } else {
+      s.tasks.push({ id: 't_' + Date.now(), work: workName, progress: progress, extraLabour: extraLabour });
+    }
+    saveData();
+    closeModal('taskModal');
+    renderAll();
+  }
+
+  function deleteTask(siteId, taskId) {
+    if (!isAdmin() || !confirm('આ કામ દૂર કરવું છે?')) return;
+    const s = appData.sites.find(x => x.id === siteId);
+    if (!s || !Array.isArray(s.tasks)) return;
+    s.tasks = s.tasks.filter(x => x.id !== taskId);
+    saveData();
+    renderAll();
+  }
+
+  function openUpadModal(preselectWorkerId) {
+    const workers = getFilteredWorkers();
+    if (!workers.length) { alert('પહેલા કારીગર ઉમેરો.'); return; }
+    const select = document.getElementById('uWorkerId');
+    select.innerHTML = workers.map(w => '<option value="' + w.id + '">' + w.name + ' (' + w.company + ')</option>').join('');
+    if (preselectWorkerId) select.value = preselectWorkerId;
+    document.getElementById('uDate').value = document.getElementById('attDate').value || todayISO();
+    document.getElementById('uAmount').value = '';
+    document.getElementById('uNote').value = '';
+    document.getElementById('upadModal').classList.add('open');
+  }
+
+  function saveUpad() {
+    const workerId = document.getElementById('uWorkerId').value;
+    const date = document.getElementById('uDate').value;
+    const amount = Number(document.getElementById('uAmount').value);
+    const note = document.getElementById('uNote').value.trim();
+    if (!workerId || !date || !amount || amount <= 0) { alert('યોગ્ય રકમ અને તારીખ નાખો.'); return; }
+    appData.upad.unshift({ id: 'u_' + Date.now(), workerId: workerId, date: date, amount: amount, note: note, by: currentUser ? currentUser.name : '' });
+    saveData();
+    closeModal('upadModal');
+    renderAll();
+  }
+
+  function deleteUpad(id) {
+    if (!isAdmin() || !confirm('આ ઉપાડ ડિલીટ કરવી છે?')) return;
+    appData.upad = appData.upad.filter(u => u.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function renderUpadTable() {
+    const workersMap = Object.fromEntries(appData.workers.map(w => [w.id, w]));
+    const comp = appData.companyFilter;
+    const list = appData.upad.filter(u => { const w = workersMap[u.workerId]; return w && (comp === 'ALL' || w.company === comp); });
+    const tbody = document.getElementById('upadTableBody');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b;">કોઈ ઉપાડ એન્ટ્રી નથી.</td></tr>'; return; }
+    tbody.innerHTML = list.map(u => {
+      const w = workersMap[u.workerId];
+      return '<tr><td>' + u.date + '</td><td><strong>' + w.name + '</strong></td><td>' + w.company + '</td><td style="color:var(--red); font-weight:700;">₹' + Number(u.amount).toLocaleString('en-IN') + '</td><td>' + (u.note || '-') + '</td><td style="font-size:11.5px; color:var(--muted);">' + (u.by || '-') + '</td><td>' + (isAdmin() ? '<button type="button" class="btn btn-red" style="padding:4px 8px; font-size:11px;" onclick="deleteUpad(\'' + u.id + '\')">ડિલીટ</button>' : '-') + '</td></tr>';
+    }).join('');
+  }
+
+  function getWorkerMonthStats(worker, month) {
+    let p = 0, h = 0, a = 0, ot = 0;
+    Object.keys(appData.attendance).forEach(d => {
+      if (d.startsWith(month)) {
+        const rec = appData.attendance[d][worker.id];
+        if (rec) {
+          if (rec.status === 'P') p++;
+          else if (rec.status === 'H') h++;
+          else if (rec.status === 'A') a++;
+          ot += Number(rec.ot || 0);
+        }
+      }
+    });
+    const wage = Number(worker.wage) || 0;
+    const pt = getWorkerPayType(worker);
+    const totalWage = pt === 'MONTHLY'
+      ? Math.round(wage + ((wage / 26 / 8) * ot))
+      : Math.round((p * wage) + (h * wage * 0.5) + ((wage / 8) * ot));
+    const totalUpad = appData.upad.filter(u => u.workerId === worker.id && u.date.startsWith(month)).reduce((s, u) => s + Number(u.amount), 0);
+    return { p: p, h: h, a: a, ot: ot, totalWage: totalWage, totalUpad: totalUpad, net: totalWage - totalUpad };
+  }
+
+  let registerViewMode = 'MONTH';
+
+  function setRegisterMode(mode) {
+    registerViewMode = mode;
+    const mBtn = document.getElementById('regModeMonthBtn');
+    const dBtn = document.getElementById('regModeDayBtn');
+    const mWrap = document.getElementById('regMonthWrap');
+    const dWrap = document.getElementById('regDayWrap');
+    if (mode === 'DAY') {
+      mBtn.className = 'btn btn-outline';
+      mBtn.style.border = 'none';
+      dBtn.className = 'btn btn-primary';
+      mWrap.style.display = 'none';
+      dWrap.style.display = 'block';
+    } else {
+      mBtn.className = 'btn btn-primary';
+      dBtn.className = 'btn btn-outline';
+      dBtn.style.border = 'none';
+      mWrap.style.display = 'block';
+      dWrap.style.display = 'none';
+    }
+    renderRegister();
+  }
+
+  function getDaysInMonthList(monthStr) {
+    const parts = monthStr.split('-');
+    const yr = Number(parts[0]) || new Date().getFullYear();
+    const mo = Number(parts[1]) || (new Date().getMonth() + 1);
+    const totalDays = new Date(yr, mo, 0).getDate();
+    const arr = [];
+    for (let d = 1; d <= totalDays; d++) {
+      const dd = d < 10 ? '0' + d : '' + d;
+      arr.push({ dayNum: d, iso: monthStr + '-' + dd });
+    }
+    return arr;
+  }
+
+  function renderRegister() {
+    const month = document.getElementById('regMonth').value || currentMonthISO();
+    const workers = getFilteredWorkers();
+
+    // 1. Month-wise summary table
+    const tbody = document.getElementById('registerTableBody');
+    if (!workers.length) {
+      tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; color:#64748b;">કોઈ ડેટા નથી.</td></tr>';
+    } else {
+      tbody.innerHTML = workers.map(w => {
+        const st = getWorkerMonthStats(w, month);
+        return '<tr><td><strong>' + w.name + '</strong></td><td>' + w.company + ' (' + (w.site || '-') + ')</td><td>₹' + w.wage + '</td><td style="color:var(--green); font-weight:700;">' + st.p + '</td><td style="color:var(--amber); font-weight:700;">' + st.h + '</td><td style="color:var(--red); font-weight:700;">' + st.a + '</td><td>' + st.ot + '</td><td style="font-weight:700;">₹' + st.totalWage.toLocaleString('en-IN') + '</td><td style="color:var(--red);">₹' + st.totalUpad.toLocaleString('en-IN') + '</td><td style="color:var(--primary); font-weight:800;">₹' + st.net.toLocaleString('en-IN') + '</td><td class="no-print"><button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:12px;" onclick="openKhata(\'' + w.id + '\')">સ્લિપ</button></td></tr>';
+      }).join('');
+    }
+
+    // 2. Day-by-day 1-31 Muster Roll table + Date-wise detailed list
+    const daysList = getDaysInMonthList(month);
+    const theadDay = document.getElementById('registerDayHead');
+    const tbodyDay = document.getElementById('registerDayBody');
+    const logList = document.getElementById('registerDayLogList');
+
+    if (theadDay && tbodyDay) {
+      theadDay.innerHTML = '<tr><th style="position:sticky; left:0; background:#f8fafc; z-index:2;">કારીગર</th><th>પેઢી</th>' +
+        daysList.map(d => '<th style="text-align:center; min-width:30px;">' + d.dayNum + '</th>').join('') +
+        '<th>કુલ દિવસ</th><th>કુલ OT</th><th>કુલ પગાર</th></tr>';
+
+      if (!workers.length) {
+        tbodyDay.innerHTML = '<tr><td colspan="' + (daysList.length + 5) + '" style="text-align:center; color:#64748b;">કોઈ ડેટા નથી.</td></tr>';
+      } else {
+        tbodyDay.innerHTML = workers.map(w => {
+          const st = getWorkerMonthStats(w, month);
+          const totalUnits = st.p + (st.h * 0.5);
+          const cells = daysList.map(d => {
+            const rec = (appData.attendance[d.iso] || {})[w.id];
+            if (!rec || !rec.status) return '<td style="text-align:center; color:#cbd5e1;">-</td>';
+            const color = rec.status === 'P' ? 'var(--green)' : (rec.status === 'H' ? 'var(--amber)' : 'var(--red)');
+            const otTag = rec.ot ? '<sup style="color:var(--blue);">+' + rec.ot + '</sup>' : '';
+            const titleTxt = d.iso + ' | ' + (rec.site || w.site || '-') + ' | ' + (rec.work || w.role || '-');
+            return '<td title="' + titleTxt + '" style="text-align:center; font-weight:800; color:' + color + ';">' + rec.status + otTag + '</td>';
+          }).join('');
+          return '<tr><td style="position:sticky; left:0; background:#fff; z-index:1;"><strong>' + w.name + '</strong></td><td>' + w.company + '</td>' +
+            cells +
+            '<td style="font-weight:800; color:var(--green);">' + totalUnits + '</td>' +
+            '<td>' + st.ot + 'h</td>' +
+            '<td style="font-weight:800; color:var(--primary);">₹' + st.totalWage.toLocaleString('en-IN') + '</td></tr>';
+        }).join('');
+      }
+    }
+
+    if (logList) {
+      const activeDates = daysList.map(d => d.iso).filter(iso => appData.attendance[iso]).reverse();
+      const cards = [];
+      activeDates.forEach(iso => {
+        const dayRecs = appData.attendance[iso] || {};
+        const presentEntries = [];
+        workers.forEach(w => {
+          const rec = dayRecs[w.id];
+          if (rec && (rec.status === 'P' || rec.status === 'H' || rec.status === 'A')) {
+            const siteName = rec.site !== undefined ? rec.site : (w.site || '-');
+            const workName = rec.work !== undefined ? rec.work : (w.role || '-');
+            presentEntries.push({
+              name: w.name,
+              company: w.company,
+              status: rec.status,
+              ot: rec.ot || 0,
+              site: siteName,
+              work: workName
+            });
+          }
+        });
+        if (presentEntries.length) {
+          const rowsHtml = presentEntries.map(e => {
+            const stColor = e.status === 'P' ? 'var(--green)' : (e.status === 'H' ? 'var(--amber)' : 'var(--red)');
+            return '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 8px; border-top:1px dashed var(--border); font-size:12.5px; flex-wrap:wrap;">' +
+              '<div><strong>' + e.name + '</strong> <span class="badge ' + (e.company === 'BEW' ? 'badge-bew' : 'badge-dvm') + '">' + e.company + '</span> • 📍 ' + e.site + ' • 🛠️ ' + e.work + '</div>' +
+              '<div style="font-weight:800; color:' + stColor + ';">' + e.status + (e.ot ? ' (+' + e.ot + 'h OT)' : '') + '</div>' +
+            '</div>';
+          }).join('');
+          cards.push('<div class="worker-card" style="margin-bottom:8px;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">' +
+              '<strong>🗓️ ' + iso + '</strong>' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<span style="font-size:12px; color:var(--muted);">કુલ એન્ટ્રી: ' + presentEntries.length + '</span>' +
+                '<button type="button" class="btn btn-green" style="padding:3px 8px; font-size:11px;" onclick="sendDayRegisterWhatsApp(\'' + iso + '\')">📲 WhatsApp</button>' +
+              '</div>' +
+            '</div>' +
+            rowsHtml +
+          '</div>');
+        }
+      });
+      logList.innerHTML = cards.length ? cards.join('') : '<div class="worker-card" style="text-align:center; color:#64748b;">આ મહિનામાં હજુ કોઈ દૈનિક હાજરી નોંધાયેલ નથી.</div>';
+    }
+  }
+
+
+  function sendDayRegisterWhatsApp(isoDate) {
+    const workers = getFilteredWorkers();
+    const dayRecs = appData.attendance[isoDate] || {};
+    const compName = appData.companyFilter === 'ALL' ? 'Bhatiya Electric Works & DVM Winsun Solution' : companyLabel(appData.companyFilter);
+    const items = [];
+    let pUnits = 0;
+    let totalOt = 0;
+
+    workers.forEach(function(w) {
+      const rec = dayRecs[w.id];
+      if (rec && (rec.status === 'P' || rec.status === 'H' || rec.status === 'A')) {
+        const siteName = rec.site !== undefined ? rec.site : (w.site || '-');
+        const workName = rec.work !== undefined ? rec.work : (w.role || '-');
+        const ot = Number(rec.ot) || 0;
+        if (rec.status === 'P') pUnits += 1;
+        else if (rec.status === 'H') pUnits += 0.5;
+        totalOt += ot;
+        items.push('• *' + w.name + '*: ' + rec.status + (ot ? ' (+' + ot + 'h OT)' : '') + ' | 📍 ' + siteName + ' | 🛠️ ' + workName);
+      }
+    });
+
+    if (!items.length) {
+      alert(isoDate + ' ના રોજ કોઈ હાજરી એન્ટ્રી નથી.');
+      return;
+    }
+
+    const msg = [
+      '*' + compName + '*',
+      '📅 દૈનિક હાજરી & કામ રિપોર્ટ (*' + isoDate + '*)',
+      'કુલ હાજર: *' + pUnits + '* | કુલ OT: *' + totalOt + ' કલાક*',
+      '---',
+      ...items
+    ].join('\n');
+
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  function openKhata(workerId) {
+    const worker = appData.workers.find(w => w.id === workerId);
+    const month = document.getElementById('regMonth').value || currentMonthISO();
+    const st = getWorkerMonthStats(worker, month);
+    const upads = appData.upad.filter(u => u.workerId === workerId && u.date.startsWith(month));
+
+    document.getElementById('khataTitle').innerText = '📒 ' + worker.name + ' — ' + month;
+    document.getElementById('khataBody').innerHTML =
+      '<p><strong>પેઢી:</strong> ' + companyLabel(worker.company) + '</p>' +
+      '<p><strong>ડિફૉલ્ટ સાઈટ / કામ:</strong> ' + (worker.site || '-') + ' (' + (worker.role || '-') + ')</p>' +
+      '<hr style="margin:8px 0; border:none; border-top:1px solid #e2e8f0;" />' +
+      '<p>✅ હાજર દિવસ (P): <strong>' + st.p + '</strong> | અડધો (H): <strong>' + st.h + '</strong> | OT: <strong>' + st.ot + ' કલાક</strong></p>' +
+      '<p>💰 કુલ પગાર: <strong>₹' + st.totalWage.toLocaleString('en-IN') + '</strong></p>' +
+      '<p>💸 કુલ ઉપાડ: <strong style="color:var(--red);">₹' + st.totalUpad.toLocaleString('en-IN') + '</strong></p>' +
+      '<p style="font-size:16px; margin-top:6px;">🧾 બાકી નીકળતો પગાર: <strong style="color:var(--green);">₹' + st.net.toLocaleString('en-IN') + '</strong></p>' +
+      '<hr style="margin:8px 0; border:none; border-top:1px solid #e2e8f0;" />' +
+      '<strong>ઉપાડ વિગત:</strong>' +
+      (upads.length ? upads.map(u => '<div>• ' + u.date + ': ₹' + u.amount + ' (' + (u.note || '-') + ')</div>').join('') : '<div style="color:#64748b;">આ મહિનામાં કોઈ ઉપાડ નથી.</div>');
+
+    document.getElementById('khataWhatsappBtn').onclick = function() {
+      const attDates = Object.keys(appData.attendance || {})
+        .filter(function(d) {
+          if (!d.startsWith(month)) return false;
+          const r = (appData.attendance[d] || {})[worker.id];
+          return r && (r.status === 'P' || r.status === 'H' || r.status === 'A');
+        })
+        .sort()
+        .map(function(d) {
+          const r = appData.attendance[d][worker.id];
+          return d + ' (' + r.status + (r.ot ? ', +' + r.ot + 'h OT' : '') + ')';
+        });
+      const lines = [
+        '*' + companyLabel(worker.company) + '*',
+        'પગાર & ઉપાડ સ્લિપ (' + month + ')',
+        'તારીખ: *' + (document.getElementById('attDate').value || todayISO()) + '*',
+        'કારીગર: *' + worker.name + '*',
+        'હાજર: ' + st.p + ' દિવસ | અડધો: ' + st.h + ' | OT: ' + st.ot + ' કલાક',
+        (attDates.length ? 'હાજરી તારીખો: ' + attDates.join(', ') : ''),
+        'કુલ પગાર: ₹' + st.totalWage,
+        'કુલ ઉપાડ: ₹' + st.totalUpad,
+        '*બાકી પગાર: ₹' + st.net + '*'
+      ].filter(Boolean);
+      const msg = lines.join('\n');
+      const phone = (worker.phone || '').replace(/\D/g, '');
+      const url = phone.length >= 10 ? 'https://wa.me/91' + phone.slice(-10) + '?text=' + encodeURIComponent(msg) : 'https://wa.me/?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    };
+    document.getElementById('khataModal').classList.add('open');
+  }
+
+  function populateWorkerSiteDropdown(selectedSite) {
+    const comp = document.getElementById('wCompany').value;
+    const sel = document.getElementById('wSiteSelect');
+    const customInp = document.getElementById('wSiteCustom');
+    const sites = [...new Set([...appData.sites.filter(s => s.company === comp).map(s => s.name), ...getAllSiteNames()])];
+    sel.innerHTML = sites.map(s => '<option value="' + s + '">' + s + '</option>').join('') + '<option value="CUSTOM">+ નવી સાઈટ લખો</option>';
+    if (selectedSite && sites.includes(selectedSite)) { sel.value = selectedSite; customInp.style.display = 'none'; customInp.value = ''; }
+    else if (selectedSite) { sel.value = 'CUSTOM'; customInp.style.display = 'block'; customInp.value = selectedSite; }
+    else { customInp.style.display = sites.length ? 'none' : 'block'; if (!sites.length) sel.value = 'CUSTOM'; }
+  }
+
+  function populateWorkerWorkDropdown(selectedWork) {
+    const sel = document.getElementById('wWorkSelect');
+    const customInp = document.getElementById('wWorkCustom');
+    const works = getAllWorkNames('');
+    sel.innerHTML = works.map(w => '<option value="' + w + '">' + w + '</option>').join('') + '<option value="CUSTOM">+ અન્ય કામ લખો</option>';
+    if (selectedWork && works.includes(selectedWork)) { sel.value = selectedWork; customInp.style.display = 'none'; customInp.value = ''; }
+    else if (selectedWork) { sel.value = 'CUSTOM'; customInp.style.display = 'block'; customInp.value = selectedWork; }
+    else { customInp.style.display = 'none'; customInp.value = ''; }
+  }
+
+  function onWorkerSiteSelectChange() { document.getElementById('wSiteCustom').style.display = document.getElementById('wSiteSelect').value === 'CUSTOM' ? 'block' : 'none'; }
+  function onWorkerWorkSelectChange() { document.getElementById('wWorkCustom').style.display = document.getElementById('wWorkSelect').value === 'CUSTOM' ? 'block' : 'none'; }
+
+
+  function getWorkerPayType(w) {
+    return (w && w.payType === 'MONTHLY') ? 'MONTHLY' : 'DAILY';
+  }
+
+  function onPayTypeChange() {
+    const pt = document.getElementById('wPayType').value;
+    const lbl = document.getElementById('wWageLabel');
+    if (lbl) {
+      lbl.innerText = pt === 'MONTHLY' ? 'મહિનાનો ફિક્સ પગાર (Monthly Fixed ₹) *' : 'રોજનો પગાર (Daily Wage ₹) *';
+    }
+  }
+
+  function openWorkerModal(workerId) {
+    if (!isAdmin()) { alert('ફક્ત Admin જ કારીગર ઉમેરી કે Edit કરી શકે છે.'); return; }
+    document.getElementById('editWorkerId').value = workerId || '';
+    if (workerId) {
+      const w = appData.workers.find(x => x.id === workerId);
+      document.getElementById('workerModalTitle').innerText = 'કારીગર વિગત સુધારો';
+      document.getElementById('wName').value = w.name;
+      document.getElementById('wCompany').value = w.company;
+      document.getElementById('wPayType').value = getWorkerPayType(w);
+      onPayTypeChange();
+      populateWorkerSiteDropdown(w.site || '');
+      populateWorkerWorkDropdown(w.role || '');
+      document.getElementById('wWage').value = w.wage;
+      document.getElementById('wPhone').value = w.phone || '';
+    } else {
+      document.getElementById('workerModalTitle').innerText = 'નવો કારીગર ઉમેરો';
+      document.getElementById('wName').value = '';
+      document.getElementById('wCompany').value = appData.companyFilter === 'DVM' ? 'DVM' : 'BEW';
+      document.getElementById('wPayType').value = 'DAILY';
+      onPayTypeChange();
+      populateWorkerSiteDropdown('');
+      populateWorkerWorkDropdown('');
+      document.getElementById('wWage').value = '';
+      document.getElementById('wPhone').value = '';
+    }
+    document.getElementById('workerModal').classList.add('open');
+  }
+
+  function saveWorker() {
+    if (!isAdmin()) return;
+    const id = document.getElementById('editWorkerId').value;
+    const name = document.getElementById('wName').value.trim();
+    const company = document.getElementById('wCompany').value;
+    const siteSel = document.getElementById('wSiteSelect').value;
+    const site = siteSel === 'CUSTOM' ? document.getElementById('wSiteCustom').value.trim() : siteSel;
+    const workSel = document.getElementById('wWorkSelect').value;
+    const role = workSel === 'CUSTOM' ? document.getElementById('wWorkCustom').value.trim() : workSel;
+    const payType = document.getElementById('wPayType').value || 'DAILY';
+    const wage = Number(document.getElementById('wWage').value);
+    const phone = document.getElementById('wPhone').value.trim();
+    if (!name || !wage || wage <= 0) { alert('નામ અને પગારની રકમ નાખો.'); return; }
+    if (id) {
+      const idx = appData.workers.findIndex(w => w.id === id);
+      if (idx > -1) appData.workers[idx] = { id: id, name: name, company: company, payType: payType, role: role, site: site, wage: wage, phone: phone };
+    } else {
+      appData.workers.push({ id: 'w_' + Date.now(), name: name, company: company, payType: payType, role: role, site: site, wage: wage, phone: phone });
+    }
+    ensureSiteAndWorkExist(company, site, role);
+    saveData();
+    closeModal('workerModal');
+    renderAll();
+  }
+
+  function deleteWorker(id) {
+    if (!isAdmin() || !confirm('આ કારીગરને દૂર કરવો છે?')) return;
+    appData.workers = appData.workers.filter(w => w.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function renderWorkersTable() {
+    const workers = getFilteredWorkers();
+    const tbody = document.getElementById('workersTableBody');
+    tbody.innerHTML = workers.map(w =>
+      '<tr><td><strong>' + w.name + '</strong></td><td>' + w.company + '</td><td>' + (w.site || '-') + '</td><td>' + (w.role || '-') + '</td><td>' + (getWorkerPayType(w) === 'MONTHLY' ? 'મહિના ફિક્સ' : 'દૈનિક') + '</td><td>₹' + w.wage + (getWorkerPayType(w) === 'MONTHLY' ? '/મહિનો' : '/દિવસ') + '</td><td>' + (w.phone || '-') + '</td><td>' +
+      (isAdmin() ? '<button type="button" class="btn btn-outline" style="padding:4px 8px; font-size:11px;" onclick="openWorkerModal(\'' + w.id + '\')">Edit</button> <button type="button" class="btn btn-red" style="padding:4px 8px; font-size:11px;" onclick="deleteWorker(\'' + w.id + '\')">X</button>' : '-') + '</td></tr>'
+    ).join('');
+  }
+
+
+  const MAIL_CFG_KEY = 'daliy_register_mail_cfg_v22';
+
+  function getMailConfig() {
+    try {
+      return JSON.parse(localStorage.getItem(MAIL_CFG_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveDailyMailConfig() {
+    const email = document.getElementById('backupEmailInput').value.trim();
+    const time = document.getElementById('backupTimeInput').value || '20:00';
+    const gasUrl = document.getElementById('gasMailUrlInput').value.trim();
+    const prev = getMailConfig();
+    const cfg = {
+      email: email,
+      time: time,
+      gasUrl: gasUrl,
+      lastSentDate: prev.lastSentDate || ''
+    };
+    localStorage.setItem(MAIL_CFG_KEY, JSON.stringify(cfg));
+    updateMailStatusLabel();
+    alert('Daily Backup & Email સેટિંગ્સ સેવ થઈ ગઈ છે!');
+  }
+
+  function updateMailStatusLabel() {
+    const cfg = getMailConfig();
+    const el = document.getElementById('lastMailBackupStatus');
+    if (el) {
+      el.innerText = cfg.lastSentDate
+        ? '✅ છેલ્લો Daily Backup & Mail મોકલ્યા તારીખ: ' + cfg.lastSentDate + (cfg.email ? ' (' + cfg.email + ')' : '')
+        : 'ℹ️ હજુ સુધી આજનો Daily Backup Mail મોકલ્યો નથી.';
+    }
+  }
+
+  function buildDailyDataSheetReport(isoDate) {
+    const d = isoDate || document.getElementById('attDate').value || todayISO();
+    const month = d.slice(0, 7);
+    const dayRecs = appData.attendance[d] || {};
+
+    let pCount = 0, hCount = 0, aCount = 0, todayWageTotal = 0;
+    const attRows = appData.workers.map(function(w) {
+      const rec = dayRecs[w.id] || {};
+      const st = rec.status || '-';
+      const ot = Number(rec.ot) || 0;
+      const site = rec.site !== undefined ? rec.site : (w.site || '-');
+      const work = rec.work !== undefined ? rec.work : (w.role || '-');
+      const pt = getWorkerPayType(w);
+      const rate = Number(w.wage) || 0;
+      let dayPay = 0;
+      if (st === 'P') { pCount++; dayPay = pt === 'MONTHLY' ? (rate / 26) : rate; }
+      else if (st === 'H') { hCount++; dayPay = pt === 'MONTHLY' ? (rate / 26) * 0.5 : (rate * 0.5); }
+      else if (st === 'A') { aCount++; }
+      if (ot > 0) {
+        const dRate = pt === 'MONTHLY' ? (rate / 26) : rate;
+        dayPay += (dRate / 8) * ot;
+      }
+      todayWageTotal += dayPay;
+      return {
+        name: w.name,
+        company: w.company,
+        payType: pt === 'MONTHLY' ? 'મહિના ફિક્સ' : 'દૈનિક',
+        rate: rate,
+        site: site,
+        work: work,
+        status: st,
+        ot: ot,
+        dayPay: Math.round(dayPay)
+      };
+    });
+
+    const todayUpads = appData.upad.filter(function(u) { return u.date === d; });
+    const monthSummary = appData.workers.map(function(w) {
+      const ms = getWorkerMonthStats(w, month);
+      return {
+        name: w.name,
+        company: w.company,
+        payType: getWorkerPayType(w) === 'MONTHLY' ? 'મહિના ફિક્સ' : 'દૈનિક',
+        rate: w.wage,
+        p: ms.p,
+        h: ms.h,
+        a: ms.a,
+        ot: ms.ot,
+        totalWage: ms.totalWage,
+        totalUpad: ms.totalUpad,
+        net: ms.net
+      };
+    });
+
+    const siteSummary = appData.sites.map(function(s) {
+      const sum = computeSiteAndWorkSummary(s);
+      return {
+        name: s.name,
+        company: s.company,
+        note: s.note || '',
+        todayLabour: sum.todayPresentTotal,
+        manDays: sum.totalManDaysSite,
+        avgPct: sum.avgPct,
+        tasks: sum.tasks
+      };
+    });
+
+    return {
+      date: d,
+      month: month,
+      pCount: pCount,
+      hCount: hCount,
+      aCount: aCount,
+      todayWageTotal: Math.round(todayWageTotal),
+      attRows: attRows,
+      todayUpads: todayUpads,
+      monthSummary: monthSummary,
+      siteSummary: siteSummary
+    };
+  }
+
+  function buildPrintableSheetHtml(rep) {
+    const wMap = Object.fromEntries(appData.workers.map(function(w) { return [w.id, w.name]; }));
+    const attTr = rep.attRows.map(function(r, idx) {
+      return '<tr><td>' + (idx + 1) + '</td><td><strong>' + r.name + '</strong></td><td>' + r.company + '</td><td>' + r.site + '</td><td>' + r.work + '</td><td>' + r.status + '</td><td>' + r.ot + '</td><td>₹' + r.dayPay + '</td></tr>';
+    }).join('');
+
+    const regTr = rep.monthSummary.map(function(m, idx) {
+      return '<tr><td>' + (idx + 1) + '</td><td><strong>' + m.name + '</strong></td><td>' + m.company + '</td><td>' + m.payType + ' (₹' + m.rate + ')</td><td>' + m.p + '</td><td>' + m.h + '</td><td>' + m.ot + '</td><td>₹' + m.totalWage + '</td><td>₹' + m.totalUpad + '</td><td><strong>₹' + m.net + '</strong></td></tr>';
+    }).join('');
+
+    const siteTr = rep.siteSummary.map(function(s) {
+      const tStr = (s.tasks || []).map(function(t) { return t.work + ' (' + t.progress + '%)'; }).join(', ') || '-';
+      return '<tr><td><strong>' + s.name + '</strong></td><td>' + s.company + '</td><td>' + s.todayLabour + '</td><td>' + s.manDays + '</td><td>' + s.avgPct + '%</td><td>' + tStr + '</td></tr>';
+    }).join('');
+
+    const upadTr = rep.todayUpads.length
+      ? rep.todayUpads.map(function(u) { return '<tr><td>' + (wMap[u.workerId] || '-') + '</td><td>₹' + u.amount + '</td><td>' + (u.note || '-') + '</td></tr>'; }).join('')
+      : '<tr><td colspan="3">આજે કોઈ ઉપાડ એન્ટ્રી નથી.</td></tr>';
+
+    return '<!DOCTYPE html><html lang="gu"><head><meta charset="UTF-8"><title>Daliy Register Data Sheet - ' + rep.date + '</title>' +
+      '<style>body{font-family:Segoe UI,Noto Sans Gujarati,sans-serif;padding:18px;color:#0f172a;font-size:12px;}h1{font-size:18px;margin:0 0 4px;}h2{font-size:14px;margin:16px 0 6px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;}table{width:100%;border-collapse:collapse;margin-bottom:10px;}th,td{border:1px solid #cbd5e1;padding:6px 7px;text-align:left;}th{background:#f1f5f9;}.box{display:flex;gap:16px;margin:10px 0;padding:8px;background:#f8fafc;border:1px solid #cbd5e1;}@media print{.noprint{display:none;}}</style>' +
+      '</head><body>' +
+      '<div class="noprint" style="margin-bottom:12px;"><button onclick="window.print()" style="padding:8px 14px;background:#0f4c81;color:#fff;border:none;border-radius:6px;font-weight:bold;cursor:pointer;">🖨️ Print / Save as PDF</button></div>' +
+      '<h1>Daliy Register — દૈનિક Data Sheet & Backup Report</h1>' +
+      '<div><strong>પેઢી:</strong> Bhatiya Electric Works & DVM Winsun Solution Pvt Ltd | <strong>તારીખ:</strong> ' + rep.date + ' | <strong>મહિનો:</strong> ' + rep.month + '</div>' +
+      '<div class="box"><div><strong>હાજર (P):</strong> ' + rep.pCount + '</div><div><strong>અડધો (H):</strong> ' + rep.hCount + '</div><div><strong>ગેરહાજર (A):</strong> ' + rep.aCount + '</div><div><strong>આજનો કુલ પગાર:</strong> ₹' + rep.todayWageTotal.toLocaleString('en-IN') + '</div></div>' +
+      '<h2>1. આજની હાજરી & સાઈટ કામ વિગત (' + rep.date + ')</h2>' +
+      '<table><thead><tr><th>#</th><th>કારીગર</th><th>પેઢી</th><th>સાઈટ</th><th>કામ</th><th>હાજરી</th><th>OT</th><th>આજનો પગાર</th></tr></thead><tbody>' + attTr + '</tbody></table>' +
+      '<h2>2. આજની ઉપાડ વિગત (' + rep.date + ')</h2>' +
+      '<table><thead><tr><th>કારીગર</th><th>રકમ</th><th>નોંધ</th></tr></thead><tbody>' + upadTr + '</tbody></table>' +
+      '<h2>3. સાઈટ પ્રગતિ સમરી (Site Summary)</h2>' +
+      '<table><thead><tr><th>સાઈટ</th><th>પેઢી</th><th>આજના લેબર</th><th>કુલ Man-Days</th><th>પૂર્ણ %</th><th>કામ વિગત</th></tr></thead><tbody>' + siteTr + '</tbody></table>' +
+      '<h2>4. મહિનાનો પગાર & ઉપાડ રજીસ્ટર (' + rep.month + ')</h2>' +
+      '<table><thead><tr><th>#</th><th>કારીગર</th><th>પેઢી</th><th>પગાર પ્રકાર</th><th>P</th><th>H</th><th>OT</th><th>કુલ પગાર</th><th>કુલ ઉપાડ</th><th>બાકી પગાર</th></tr></thead><tbody>' + regTr + '</tbody></table>' +
+      '</body></html>';
+  }
+
+  function openPrintableDataSheet() {
+    const rep = buildDailyDataSheetReport();
+    const html = buildPrintableSheetHtml(rep);
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    } else {
+      alert('Pop-up બ્લોક થયું છે. બ્રાઉઝરમાં Pop-up Allow કરો.');
+    }
+  }
+
+  async function runDailyBackupAndMail(manual) {
+    const cfg = getMailConfig();
+    const email = (cfg.email || '').trim();
+    if (!email) {
+      if (manual) {
+        alert('પહેલા ⚙️ સેટિંગ્સ ટેબમાં જઈને તમારું Email ID નાખીને સેવ કરો.');
+        switchTab('settings');
+      }
+      return;
+    }
+
+    const rep = buildDailyDataSheetReport();
+    const sheetHtml = buildPrintableSheetHtml(rep);
+
+    // 1. Download daily JSON backup file + CSV Data Sheet automatically when triggered manually
+    if (manual) {
+      const jsonBlob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const aJson = document.createElement('a');
+      aJson.href = URL.createObjectURL(jsonBlob);
+      aJson.download = 'DaliyRegister_Backup_' + rep.date + '.json';
+      aJson.click();
+    }
+
+    // 2. If Google Apps Script Auto-Mail URL is configured, send email with HTML/PDF Data Sheet + JSON Backup directly
+    if (cfg.gasUrl) {
+      try {
+        await fetch(cfg.gasUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: email,
+            date: rep.date,
+            subject: 'Daliy Register Daily Backup & Data Sheet - ' + rep.date,
+            sheetHtml: sheetHtml,
+            backupJson: JSON.stringify(appData, null, 2)
+          })
+        });
+        cfg.lastSentDate = rep.date;
+        localStorage.setItem(MAIL_CFG_KEY, JSON.stringify(cfg));
+        updateMailStatusLabel();
+        if (manual) alert('✅ ' + email + ' પર આજની Data Sheet (PDF) અને JSON Backup મેઈલ મોકલી દેવામાં આવ્યો છે!');
+        return;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // 3. Fallback: Open Printable Data Sheet window + open pre-filled Email (mailto) with complete summary
+    if (manual) {
+      openPrintableDataSheet();
+      const summaryLines = [
+        'Daliy Register — Daily Backup & Data Sheet (' + rep.date + ')',
+        'Bhatiya Electric Works & DVM Winsun Solution Pvt Ltd',
+        '',
+        'આજની હાજરી: P=' + rep.pCount + ', H=' + rep.hCount + ', A=' + rep.aCount + ' | આજનો પગાર: ₹' + rep.todayWageTotal,
+        '--- આજની હાજરી & કામ ---',
+        ...rep.attRows.map(function(r) { return '- ' + r.name + ' (' + r.company + '): ' + r.status + ' | ' + r.site + ' | ' + r.work + ' | ₹' + r.dayPay; }),
+        '',
+        '--- મહિનાનો હિસાબ (' + rep.month + ') ---',
+        ...rep.monthSummary.map(function(m) { return '- ' + m.name + ': કુલ પગાર ₹' + m.totalWage + ', ઉપાડ ₹' + m.totalUpad + ', બાકી ₹' + m.net; }),
+        '',
+        '(નોંધ: DaliyRegister_Backup_' + rep.date + '.json ફાઈલ ડાઉનલોડ થઈ ગઈ છે, તેને આ મેઈલમાં Attach કરી શકો છો.)'
+      ];
+      const mailto = 'mailto:' + encodeURIComponent(email) +
+        '?subject=' + encodeURIComponent('Daliy Register Data Sheet & Backup - ' + rep.date) +
+        '&body=' + encodeURIComponent(summaryLines.join('
+'));
+      cfg.lastSentDate = rep.date;
+      localStorage.setItem(MAIL_CFG_KEY, JSON.stringify(cfg));
+      updateMailStatusLabel();
+      window.location.href = mailto;
+    }
+  }
+
+  function checkDailyAutoBackupSchedule() {
+    const cfg = getMailConfig();
+    if (!cfg.email || !cfg.gasUrl) return;
+    const today = todayISO();
+    if (cfg.lastSentDate === today) return;
+    const now = new Date();
+    const parts = (cfg.time || '20:00').split(':');
+    const targetH = Number(parts[0]) || 20;
+    const targetM = Number(parts[1]) || 0;
+    if (now.getHours() > targetH || (now.getHours() === targetH && now.getMinutes() >= targetM)) {
+      runDailyBackupAndMail(false);
+    }
+  }
+
+  function showAppsScriptGuide() {
+    const code = [
+      "function doPost(e) {",
+      "  var data = JSON.parse(e.postData.contents);",
+      "  var pdfBlob = Utilities.newBlob(data.sheetHtml, 'text/html', 'DataSheet_' + data.date + '.html').getAs('application/pdf').setName('DaliyRegister_DataSheet_' + data.date + '.pdf');",
+      "  var jsonBlob = Utilities.newBlob(data.backupJson, 'application/json', 'DaliyRegister_Backup_' + data.date + '.json');",
+      "  MailApp.sendEmail({",
+      "    to: data.to,",
+      "    subject: data.subject,",
+      "    body: 'તારીખ ' + data.date + ' નો Daliy Register Data Sheet (PDF) અને JSON Backup સાથે જોડેલ છે.',",
+      "    attachments: [pdfBlob, jsonBlob]",
+      "  });",
+      "  return ContentService.createTextOutput(JSON.stringify({ok: true})).setMimeType(ContentService.MimeType.JSON);",
+      "}",
+      "",
+      "// 100% Automatic Daily Trigger (App kholya vagar pan darroj 8 PM e mail aave):",
+      "function sendDailyBackupFromFirebase() {",
+      "  var fbUrl = 'https://daily-register-4a3af-default-rtdb.asia-southeast1.firebasedatabase.app/dailyplus_data.json';",
+      "  var recipient = 'YOUR_EMAIL@gmail.com';",
+      "  var raw = UrlFetchApp.fetch(fbUrl).getContentText();",
+      "  var today = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd');",
+      "  var jsonBlob = Utilities.newBlob(raw, 'application/json', 'DaliyRegister_Backup_' + today + '.json');",
+      "  MailApp.sendEmail({",
+      "    to: recipient,",
+      "    subject: 'Daliy Register Auto Backup - ' + today,",
+      "    body: 'આજનો (' + today + ') Firebase Database JSON Backup ફાઈલ સાથે જોડેલ છે.',",
+      "    attachments: [jsonBlob]",
+      "  });",
+      "}"
+    ].join('
+');
+    document.getElementById('gasScriptCodeBox').value = code;
+    document.getElementById('gasGuideModal').classList.add('open');
+  }
+
+  function copyGasScript() {
+    const box = document.getElementById('gasScriptCodeBox');
+    box.select();
+    document.execCommand('copy');
+    alert('Google Apps Script કોડ Copy થઈ ગયો છે!');
+  }
+
+  function downloadBackup() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'DailyPlus_Backup_' + todayISO() + '.json';
+    a.click();
+  }
+
+  function restoreBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed.workers) throw new Error('Invalid');
+        appData = parsed;
+        saveData();
+        populateLoginDropdown();
+        renderAll();
+        alert('બેકઅપ રિસ્ટોર થઈ ગયો!');
+      } catch (err) {
+        alert('ખોટી JSON બેકઅપ ફાઈલ છે.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function exportCSV() {
+    const month = document.getElementById('regMonth').value || currentMonthISO();
+    const workers = getFilteredWorkers();
+    let rows = [];
+    if (registerViewMode === 'DAY') {
+      const daysList = getDaysInMonthList(month);
+      rows.push(['Name', 'Company', ...daysList.map(d => d.iso), 'Total Days', 'Total OT', 'Total Wage', 'Total Upad', 'Net Payable']);
+      workers.forEach(w => {
+        const st = getWorkerMonthStats(w, month);
+        const dayVals = daysList.map(d => {
+          const rec = (appData.attendance[d.iso] || {})[w.id];
+          if (!rec || !rec.status) return '';
+          return rec.status + (rec.ot ? '(+' + rec.ot + 'h)' : '');
+        });
+        rows.push([w.name, w.company, ...dayVals, st.p + st.h * 0.5, st.ot, st.totalWage, st.totalUpad, st.net]);
+      });
+    } else {
+      rows.push(['Name', 'Company', 'Default Site', 'Default Work', 'Daily Wage', 'Present', 'Half Day', 'Absent', 'OT Hours', 'Total Wage', 'Total Upad', 'Net Payable']);
+      workers.forEach(w => {
+        const st = getWorkerMonthStats(w, month);
+        rows.push([w.name, w.company, w.site || '', w.role || '', w.wage, st.p, st.h, st.a, st.ot, st.totalWage, st.totalUpad, st.net]);
+      });
+    }
+    const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'DailyPlus_Register_' + registerViewMode + '_' + month + '.csv';
+    a.click();
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      var swCode = [
+        "self.addEventListener('install', function(e) { self.skipWaiting(); });",
+        "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });",
+        "self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request).catch(function() { return caches.match(e.request); })); });"
+      ].join('\n');
+      var blob = new Blob([swCode], { type: 'application/javascript' });
+      var swUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(swUrl, { scope: './' }).catch(function(){});
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    populateLoginDropdown();
+  });
+  init();
+  populateLoginDropdown();
+</script>
+</body>
+</html>
