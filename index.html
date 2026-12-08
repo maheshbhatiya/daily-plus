@@ -886,7 +886,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'daliy_register_data_v23';
+  const STORAGE_KEY = 'daliy_register_data_v24';
 
   const THEME_KEY = 'daliy_register_theme_v15';
 
@@ -2628,7 +2628,11 @@
     });
   }
 
+  document.addEventListener('DOMContentLoaded', function() {
+    populateLoginDropdown();
+  });
   init();
+  populateLoginDropdown();
 </script>
 </body>
 </html>
